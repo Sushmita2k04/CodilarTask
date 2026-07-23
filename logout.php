@@ -1,22 +1,17 @@
 <?php
+
 session_start();
 
-// Unset all session variables
-$_SESSION = array();
+require_once "classes/Auth.php";
 
-// Destroy session cookies
-if (ini_get("session.use_cookies")) {
-    $params = session_get_cookie_params();
-    setcookie(
-        session_name(), '', time() - 42000,
-        $params["path"], $params["domain"],
-        $params["secure"], $params["httponly"]
-    );
-}
 
-// Destroy session
-session_destroy();
+$auth = new Auth();
 
-header("Location: login.php");
+$auth->logout();
+
+$_SESSION['status_message'] = "Logged out successfully!";
+header(
+    "Location: login.php"
+);
+
 exit();
-?>

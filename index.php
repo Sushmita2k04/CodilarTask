@@ -1,12 +1,26 @@
 <?php
 session_start();
 
-$isLoggedIn = isset($_SESSION['user_id']);
-$userEmail = $_SESSION['user_email'] ?? "";
+require_once "classes/Auth.php";
+
+$auth = new Auth();
+
+// Reads $_SESSION['user_id']
+$isLoggedIn = $auth->isLoggedIn();
+
+// Reads $_SESSION['user_email']
+$userEmail = $auth->getUserEmail();
+
+// Catch 2-second flash notification
+$statusMessage = $_SESSION['status_message'] ?? null;
+unset($_SESSION['status_message']);
+
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,18 +29,29 @@ $userEmail = $_SESSION['user_email'] ?? "";
     <link rel="shortcut icon" href="./assets/logo.png" type="image/x-icon">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-
-   
 </head>
+
 <body>
+    <?php
+    // Retrieve and immediately clear the status message so it doesn't persist on refresh
+    $statusMessage = $_SESSION['status_message'] ?? null;
+    unset($_SESSION['status_message']);
+    ?>
+    <?php if ($statusMessage): ?>
+        <div id="flash-message" class="flash-message">
+            <?php echo htmlspecialchars($statusMessage); ?>
+        </div>
+    <?php endif; ?>
     <main>
         <nav class="navbar">
             <section class="logo">
-                <picture> 
-                    <a href="index.php"><figure><img src="./assets/logo.png" alt="logo"></figure></a>
+                <picture>
+                    <a href="index.php">
+                        <figure><img src="./assets/logo.png" alt="logo"></figure>
+                    </a>
                 </picture>
             </section>
-            
+
             <section class="navigation">
                 <ul class="nav-menu">
                     <!-- 1. MEN -->
@@ -307,17 +332,21 @@ $userEmail = $_SESSION['user_email'] ?? "";
                         <!-- DYNAMIC PROFILE ITEM WITH HOVER DROPDOWN -->
                         <li class="profile-container">
                             <?php if ($isLoggedIn): ?>
-                                <a href="profile.php"><i class="fa-regular fa-user"></i></a>
+                                <a href="profile.php">
+                                    <i class="fa-regular fa-user"></i>
+                                </a>
                                 <p>Account</p>
                             <?php else: ?>
-                                <a href="login.php"><i class="fa-regular fa-user"></i></a>
+                                <a href="login.php">
+                                    <i class="fa-regular fa-user"></i>
+                                </a>
                                 <p>Profile</p>
                             <?php endif; ?>
 
                             <!-- HOVER DROPDOWN CONTAINER -->
                             <div class="profile-dropdown">
                                 <div class="dropdown-header">
-                                    <?php if ($isLoggedIn): ?>
+                                    <?php if (isset($_SESSION['user_id'])): ?>
                                         <h4>Hello <?php echo htmlspecialchars(explode('@', $userEmail)[0]); ?></h4>
                                         <p><?php echo htmlspecialchars($userEmail); ?></p>
                                     <?php else: ?>
@@ -331,7 +360,8 @@ $userEmail = $_SESSION['user_email'] ?? "";
 
                                 <ul class="dropdown-links">
                                     <li><a href="orders.php">Orders</a></li>
-                                    <li><a href="<?php echo $isLoggedIn ? 'wishlist.php' : 'login.php'; ?>">Wishlist</a></li>
+                                    <li><a href="<?php echo $isLoggedIn ? 'wishlist.php' : 'login.php'; ?>">Wishlist</a>
+                                    </li>
                                     <li><a href="gift-cards.php">Gift Cards</a></li>
                                     <li><a href="contact.php">Contact Us</a></li>
                                     <li><a href="insider.php">Myntra Insider <span class="badge-new">New</span></a></li>
@@ -352,6 +382,8 @@ $userEmail = $_SESSION['user_email'] ?? "";
                                     </div>
                                 <?php endif; ?>
                             </div>
+
+
                         </li>
 
                         <li>
@@ -370,8 +402,210 @@ $userEmail = $_SESSION['user_email'] ?? "";
             </section>
         </nav>
 
-        <section class="discount"><img src="./assets/discount(1).png" alt="discount"></section>
-        <section class="hero"><img src="./assets/hero.png" alt="hero"></section>
+        <section class="discount"><img src="./assets/discount.jpg" alt="discount"></section>
+
+        <section class="carosel-parent">
+            <div class="carousel">
+                <button class="prev">&#10094;</button>
+                <div class="carousel-container" id="carouselContainer">
+                    <!-- Images dynamically added -->
+                </div>
+                <button class="next">&#10095;</button>
+            </div>
+        </section>
+
+        <!-- Dots -->
+        <div class="dots" id="dots"></div>
+
+        <section class="offer-section">
+            <div class="offer-slide active">
+                <img src="./assets/offer.gif" alt="BOBCARD">
+            </div>
+
+
+
+            <!-- <button class="offer-next" id="offerNext">❯</button> -->
+        </section>
+
+        <section class="shop-category">
+            <h2>SHOP BY CATEGORY</h2>
+
+            <div class="category-grid" id="categoryContainer">
+                <div class="category-card">
+                    <img src="./assets/one.jpg" alt="Ethnic Wear">
+                    <div class="category-info">
+                        <h3>Ethnic Wear</h3>
+                        <h4>50-80% OFF</h4>
+                        <p>Shop Now</p>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <img src="./assets/two.jpg" alt="Casual Wear">
+                    <div class="category-info">
+                        <h3>Casual Wear</h3>
+                        <h4>40-80% OFF</h4>
+                        <p>Shop Now</p>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <img src="./assets/three.png" alt="Men's Activewear">
+                    <div class="category-info">
+                        <h3>Men's Activewear</h3>
+                        <h4>30-70% OFF</h4>
+                        <p>Shop Now</p>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <img src="./assets/four.jpg" alt="Women's Activewear">
+                    <div class="category-info">
+                        <h3>Women's Activewear</h3>
+                        <h4>30-70% OFF</h4>
+                        <p>Shop Now</p>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>ONLINE SHOPPING</h3>
+                <a href="#">Men</a>
+                <a href="#">Women</a>
+                <a href="#">Kids</a>
+                <a href="#">Home</a>
+                <a href="#">Beauty</a>
+                <a href="#">Genz</a>
+                <a href="#">Gift Cards</a>
+                <a href="#">Myntra Insider</a>
+
+                <h3 class="useful-heading">USEFUL LINKS</h3>
+                <a href="#">Blog</a>
+                <a href="#">Careers</a>
+                <a href="#">Site Map</a>
+                <a href="#">Corporate Information</a>
+                <a href="#">Whitehat</a>
+                <a href="#">Cleartrip</a>
+                <a href="#">Myntra Global</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>CUSTOMER POLICIES</h3>
+                <a href="#">Contact Us</a>
+                <a href="#">FAQ</a>
+                <a href="#">T&C</a>
+                <a href="#">Terms Of Use</a>
+                <a href="#">Track Orders</a>
+                <a href="#">Shipping</a>
+                <a href="#">Cancellation</a>
+                <a href="#">Privacy policy</a>
+                <a href="#">Grievance Redressal</a>
+                <a href="#">FSSAI Food Safety</a>
+                <a href="#">Connect app</a>
+            </div>
+
+            <div class="footer-column app-column">
+                <h3>EXPERIENCE MYNTRA APP ON MOBILE</h3>
+                <div class="app-buttons">
+                    <a href="#"><img src="./assets/googleplay.png" alt="Google Play"></a>
+                    <a href="#"><img src="./assets/appstore.png" alt="App Store"></a>
+                </div>
+                <h3 class="social-heading">KEEP IN TOUCH</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-column guarantee-column">
+                <div class="guarantee-item">
+
+                    <div class="guarantee-icon">
+                        <img src="./assets/original.png" alt="">
+                    </div>
+                    <p>
+                        <strong>100% ORIGINAL
+
+                        </strong>
+                        <br>guarantee for all<br>products at myntra.com
+                    </p>
+
+
+                </div>
+
+                <div class="guarantee-item">
+                    <div class="guarantee-icon return-icon"><img src="./assets/original.png" alt=""></div>
+                    <p><strong>Return within 14days</strong><br>of receiving your<br>order</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="popular-searches">
+            <div class="popular-title">POPULAR SEARCHES</div>
+            <p>
+                Makeup <span>|</span>
+                Dresses For Girls <span>|</span>
+                T-Shirts <span>|</span>
+                Sandals <span>|</span>
+                Headphones <span>|</span>
+                Babydolls <span>|</span>
+                Blazers For Men <span>|</span>
+                Handbags <span>|</span>
+                Ladies Watches <span>|</span>
+                Bags <span>|</span>
+                Sport Shoes <span>|</span>
+                Reebok Shoes <span>|</span>
+                Puma Shoes <span>|</span>
+                Boxers <span>|</span>
+                Wallets <span>|</span>
+                Tops <span>|</span>
+                Earrings <span>|</span>
+                Fastrack Watches <span>|</span>
+                Kurtis <span>|</span>
+                Nike <span>|</span>
+                Smart Watches <span>|</span>
+                Titan Watches <span>|</span>
+                Designer Blouse <span>|</span>
+                Gowns <span>|</span>
+                Rings <span>|</span>
+                Cricket Shoes <span>|</span>
+                Forever 21 <span>|</span>
+                Eye Makeup <span>|</span>
+                Photo Frames <span>|</span>
+                Punjabi Suits <span>|</span>
+                Bikini <span>|</span>
+                Lipstick <span>|</span>
+                Saree <span>|</span>
+                Watches <span>|</span>
+                Dresses <span>|</span>
+                Lehenga <span>|</span>
+                Nike Shoes <span>|</span>
+                Goggles <span>|</span>
+                Bras <span>|</span>
+                Suit <span>|</span>
+                Chinos <span>|</span>
+                Shoes <span>|</span>
+                Adidas Shoes <span>|</span>
+                Woodland Shoes <span>|</span>
+                Jewellery <span>|</span>
+                Designers Sarees
+            </p>
+        </div>
+
+        <div class="footer-bottom">
+            <p>In case of any concern, <a href="#">Contact Us</a></p>
+            <p>© 2026 www.myntra.com. All rights reserved.</p>
+            <p>A Flipkart company</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
+
 </html>
