@@ -1,56 +1,58 @@
 <?php
+
 session_start();
 
-if (isset($_SESSION['user_id'])) {
+require_once "classes/Auth.php";
+
+$auth = new Auth();
+
+
+// Already logged in?
+
+if ($auth->isLoggedIn()) {
+
     header("Location: index.php");
+
     exit();
 }
 
+
 $error_message = "";
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    if (isset($_POST['email']) && isset($_POST['password'])) {
 
-        $conn = new mysqli("localhost", "root", "", "runn");
+if (
+    $_SERVER["REQUEST_METHOD"]
+    === "POST"
+) {
 
-        if ($conn->connect_error) {
-            die("Connection failed: " . $conn->connect_error);
-        }
 
-        $email = trim($_POST['email']);
-        $password = $_POST['password'];
+    $email =
+        trim($_POST['email']);
 
-        // Check if email already exists
-        $check_sql = "SELECT email FROM login WHERE email = ?";
-        $stmt = $conn->prepare($check_sql);
-        $stmt->bind_param("s", $email);
-        $stmt->execute();
-        $stmt->store_result();
 
-        if ($stmt->num_rows > 0) {
-            $error_message = "Email is already registered! Please <a href='login.php' style='color:#FF3F6C;'>Login</a>.";
-        } else {
-            // Hash password
-            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+    $password =
+        $_POST['password'];
 
-            $insert_sql = "INSERT INTO login (email, password) VALUES (?, ?)";
-            $insert_stmt = $conn->prepare($insert_sql);
-            $insert_stmt->bind_param("ss", $email, $hashed_password);
 
-            if ($insert_stmt->execute()) {
-                $_SESSION['user_id'] = $insert_stmt->insert_id;
-                $_SESSION['user_email'] = $email;
+    $result =
+        $auth->register(
+            $email,
+            $password
+        );
 
-                header("Location: index.php");
-                exit();
-            } else {
-                $error_message = "Registration failed! Please try again.";
-            }
-            $insert_stmt->close();
-        }
-        $stmt->close();
-        $conn->close();
+
+    if ($result['success']) {
+
+        header(
+            "Location: index.php"
+        );
+
+        exit();
     }
+
+
+    $error_message =
+        $result['message'];
 }
 ?>
 <!DOCTYPE html>

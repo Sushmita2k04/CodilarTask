@@ -1,62 +1,41 @@
 <?php
+// MUST be the very first line before ANY html or echo!
 session_start();
-// If user is already logged in, redirect straight to index.php
-if (isset($_SESSION['user_id'])) {
+
+require_once "classes/Auth.php";
+
+$auth = new Auth();
+
+// 1. If already logged in, redirect straight to index.php
+if ($auth->isLoggedIn()) {
     header("Location: index.php");
     exit();
 }
 
 $error_message = "";
 
+// 2. Handle POST request from the login form
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    if (isset($_POST['email']) && isset($_POST['password'])) {
+    $email = trim($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
 
-        $conn = new mysqli("localhost", "root", "", "runn");
+    // Call login method from Auth.php
+    $result = $auth->login($email, $password);
 
-        if ($conn->connect_error) {
-            die("Connection failed: " . $conn->connect_error);
-        }
-
-        $email = trim($_POST['email']);
-        $password = $_POST['password'];
-
-        $sql = "SELECT * FROM login WHERE email = ?";
-        $stmt = $conn->prepare($sql);
-        $stmt->bind_param("s", $email);
-        $stmt->execute();
-        $result = $stmt->get_result();
-
-        if ($result->num_rows === 1) {
-    $user = $result->fetch_assoc();
-
-    // Verify password
-    if (password_verify($password, $user['password'])) {
-
-        // Create login session
-        $_SESSION['user_id'] = $user['id'];
-        $_SESSION['user_email'] = $user['email'];
-
-        // User is logged in
-        $isLoggedIn = true;
-
-        // Redirect to homepage
+    if ($result['success']) {
+        // Set flash message for index page
+        $_SESSION['status_message'] = "Logged in successfully!";
+      
+        // Redirect to main page
         header("Location: index.php");
         exit();
-
     } else {
-        $error_message = "Incorrect password! Please try again.";
-    }
-} else {
-            // User does not exist -> Redirect to register.php
-            header("Location: register.php");
-            exit();
-        }
-
-        $stmt->close();
-        $conn->close();
+        // Capture error message ("User does not exist!" or "Incorrect password!")
+        $error_message = $result['message'];
     }
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
