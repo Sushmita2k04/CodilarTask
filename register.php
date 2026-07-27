@@ -1,46 +1,26 @@
 <?php
-
 session_start();
-
 require_once "classes/Auth.php";
-
 $auth = new Auth();
-
-
 // Already logged in?
-
 if ($auth->isLoggedIn()) {
 
     header("Location: index.php");
 
     exit();
 }
-
-
 $error_message = "";
-
-
 if (
     $_SERVER["REQUEST_METHOD"]
     === "POST"
 ) {
-
-
-    $email =
-        trim($_POST['email']);
-
-
-    $password =
-        $_POST['password'];
-
-
+    $email = trim($_POST['email']);
+    $password = $_POST['password'];
     $result =
         $auth->register(
             $email,
             $password
         );
-
-
     if ($result['success']) {
 
         header(
@@ -49,10 +29,7 @@ if (
 
         exit();
     }
-
-
-    $error_message =
-        $result['message'];
+    $error_message = $result['message'];
 }
 ?>
 <!DOCTYPE html>
@@ -62,7 +39,8 @@ if (
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register - Online Shopping</title>
-    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="style/login.css">
+    <link rel="stylesheet" href="style/loginRegisterNav.css">
     <link rel="shortcut icon" href="./assets/logo.png" type="image/x-icon">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -76,7 +54,7 @@ if (
 
         .terms-box {
             display: flex;
-            align-items:center;
+            align-items: center;
             gap: 8px;
             margin: 12px 0;
             font-size: 11px;

@@ -25,7 +25,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if ($result['success']) {
         // Set flash message for index page
         $_SESSION['status_message'] = "Logged in successfully!";
-      
+
         // Redirect to main page
         header("Location: index.php");
         exit();
@@ -43,7 +43,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Online Shopping</title>
-    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="style/login.css">
+    <link rel="stylesheet" href="style/loginRegisterNav.css">
     <link rel="shortcut icon" href="./assets/logo.png" type="image/x-icon">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -58,12 +59,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 </head>
 
 <body>
-
     <nav class="navbar">
         <section class="logo">
             <picture>
                 <figure>
-                    <a href="index.php"><img src="./assets/logo.png" alt="logo" ></a>
+                    <a href="index.php"><img src="./assets/logo.png" alt="logo"></a>
                 </figure>
             </picture>
         </section>
@@ -112,7 +112,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             <p class="help-text">Forgot your password? <a href="#">reset here</a></p>
             <p class="help-text">Have trouble logging in? <a href="#">Get Help</a></p>
-            <p class="help-text" style="margin-top:20px;">Don't have an account? <a href="register.php">Create Account</a></p>
+            <p class="help-text" style="margin-top:20px;">Don't have an account? <a href="register.php">Create
+                    Account</a></p>
         </section>
     </main>
 
