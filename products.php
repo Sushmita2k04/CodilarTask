@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style/index.css">
+    <link rel="stylesheet" href="style/navbar.css">
+    <link rel="stylesheet" href="style/products.css">
+    <link rel="stylesheet" href="style/footer.css">
+</head>
+
+<body>
+
+    <!-- Include Navigation Bar -->
+    <?php include 'navbar.php'; ?>
+
+    <main class="plp-container">
+        <?php
+        $category = isset($_GET['category']) ? htmlspecialchars($_GET['category']) : 'Products';
+        ?>
+        <!-- BREADCRUMB -->
+        <nav class="breadcrumb">
+            <a href="index.php">Home</a> / <span id="breadcrumb-category">
+                <?php echo ucfirst($category); ?>
+            </span>
+        </nav>
+
+        <!-- HEADER -->
+        <header class="page-header">
+            <h1 class="category-title" id="page-title">
+                <?php echo ucfirst($category); ?>
+            </h1>
+            <span class="product-count" id="product-count">- 0 items</span>
+        </header>
+
+        <div class="plp-layout">
+            <!-- SIDEBAR FILTERS -->
+            <aside class="sidebar-filters">
+                <div class="filter-header">
+                    <h3>FILTERS</h3>
+                    <button class="clear-all-btn" id="clear-filters">CLEAR ALL</button>
+                </div>
+
+                <!-- CATEGORIES (Injected by JS) -->
+                <div class="filter-group filter-group-categories"></div>
+
+                <!-- BRANDS (Injected by JS) -->
+                <div class="filter-group filter-group-brands"></div>
+
+                <!-- PRICE -->
+                <div class="filter-group">
+                    <label for="price-range" class="filter-title">MAX PRICE</label>
+                    <input type="range" id="price-range" min="1" max="2000" value="2000" step="10">
+                    <div class="price-labels">
+                        <span>$0</span> - <span id="price-value">$2000</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- PRODUCT GRID SECTION -->
+            <section class="product-content">
+                <div class="top-filter-bar">
+                    <div class="sort-container">
+                        <label for="sort-select">Sort by :</label>
+                        <select id="sort-select" class="sort-select">
+                            <option value="recommended">Recommended</option>
+                            <option value="low">Price: Low to High</option>
+                            <option value="high">Price: High to Low</option>
+                            <option value="rating">Customer Rating</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="product-grid" id="product-grid">
+                    <!-- Cards rendered via JS -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+
+
+    <?php include 'footer.php'; ?>
+
+    <script src="products.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

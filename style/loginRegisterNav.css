@@ -1,0 +1,148 @@
+nav {
+    height: 80px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    z-index: 1000;
+
+    background-color: white;
+    box-shadow: 0 2px 8px var(--shade);
+}
+
+
+
+.navbar section {
+    height: 100%;
+    display: grid;
+    /* border: solid; */
+    place-items: center;
+}
+
+/* LOGO */
+
+.logo {
+    flex-basis: 15%;
+    margin-left: 4%;
+}
+
+.logo img {
+    height: 60px;
+    width: auto;
+}
+
+.navigation {
+    flex-basis: 35%;
+    padding-left: 0;
+
+}
+
+.navbar ul {
+    width: inherit;
+    list-style: none;
+    /* padding: 0 17px 28px; */
+
+}
+
+.navigation ul,
+.navigation ul li {
+    height: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 29px;
+
+
+}
+
+.navbar ul a {
+    text-decoration: none;
+
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: .3px;
+    color: var(--pc);
+
+}
+
+/* #supp {
+    color: var(--pinky);
+    font-size: smaller;
+}
+ */
+
+li:hover {
+    border-bottom: 2px solid var(--pinky);
+    /* padding-bottom: 20px; */
+}
+
+
+.search {
+    flex-basis: 40%;
+
+    article {
+        border: 1px solid var(--pc);
+        width: 90%;
+        height: 45%;
+        /* padding: 5px; */
+        display: flex;
+        /* justify-content: center; */
+        align-items: center;
+        border-radius: 4px;
+        background-color: var(--shade);
+        border: none;
+        color: rgb(129, 126, 126);
+
+    }
+}
+
+.search input {
+    flex-basis: 90%;
+    border: none;
+    outline: none;
+    background-color: var(--shade);
+    font-family: 'Montserrat', sans-serif;
+    height: 80%;
+    background-color: transparent;
+    font-size: 14px;
+
+}
+
+.search i {
+    flex-basis: 10%;
+}
+
+.profile {
+    flex-basis: 15%;
+
+
+    aside {
+        width: 100%;
+    }
+
+    ul {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        list-style: none;
+    }
+
+    li {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+    }
+
+    li:hover {
+        border-bottom: none;
+    }
+
+}

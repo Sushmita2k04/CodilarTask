@@ -1,0 +1,580 @@
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    height: 80px;
+    background-color: var(--color-bg-white);
+    box-shadow: var(--shadow-navbar);
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+
+.logo img {
+    display: block;
+
+    width: auto;
+    height: 58px;
+
+    margin-left: 14px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+
+    height: 100%;
+
+    position: static;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    gap: 10px;
+
+    list-style: none;
+}
+
+
+
+.nav-item {
+    display: flex;
+    align-items: center;
+
+    height: 100%;
+
+    /*
+     * Important:
+     * static allows the mega menu to position
+     * relative to the navbar
+     */
+    position: static;
+}
+
+
+
+.nav-item>a {
+    display: flex;
+    align-items: center;
+
+    height: 100%;
+
+    padding: 0 16px;
+
+    color: var(--color-text-primary);
+
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+
+    text-decoration: none;
+
+    border-bottom: 4px solid transparent;
+
+    transition:
+        border-color 0.15s ease-in-out,
+        color 0.15s ease-in-out;
+}
+
+
+
+#sup {
+    margin-bottom: 10px;
+    padding: 4px;
+
+    color: var(--color-brand-primary);
+
+    font-size: 10px;
+}
+
+
+.nav-men .category-heading {
+    color: var(--color-category-men);
+}
+
+.nav-women .category-heading {
+    color: var(--color-category-women);
+}
+
+.nav-kids .category-heading {
+    color: var(--color-category-kids);
+}
+
+.nav-home .category-heading {
+    color: var(--color-category-home);
+}
+
+.nav-beauty .category-heading {
+    color: var(--color-category-beauty);
+}
+
+.nav-genz .category-heading {
+    color: var(--color-category-genz);
+}
+
+.nav-studio .category-heading {
+    color: var(--color-category-studio);
+}
+
+
+
+.nav-men:hover>a {
+    border-bottom-color: var(--color-category-men);
+}
+
+.nav-women:hover>a {
+    border-bottom-color: var(--color-category-women);
+}
+
+.nav-kids:hover>a {
+    border-bottom-color: var(--color-category-kids);
+}
+
+.nav-home:hover>a {
+    border-bottom-color: var(--color-category-home);
+}
+
+.nav-beauty:hover>a {
+    border-bottom-color: var(--color-category-beauty);
+}
+
+.nav-genz:hover>a {
+    border-bottom-color: var(--color-category-genz);
+}
+
+.nav-studio:hover>a {
+    border-bottom-color: var(--color-category-studio);
+}
+
+
+.nav-link {
+    text-decoration: none;
+    color: #282c3f;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+
+/* 3. Mega Menu Container */
+.mega-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    /* Placed directly below navbar */
+    left: 8%;
+    /* Aligns under navigation links */
+    width: 1080px;
+    /* Fixed width container for exact 5 columns */
+    max-width: 90vw;
+    background-color: #ffffff;
+    box-shadow: 0 20px 20px 0 rgba(0, 0, 0, 0.1);
+    border-top: 1px solid #f5f5f6;
+    z-index: 999;
+    padding: 10px 0 20px 0;
+}
+
+/* Display on Hover */
+.nav-item:hover .mega-menu {
+    display: flex;
+}
+
+/* 4. Mega Columns Setup (5 Columns) */
+.mega-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 15px 20px;
+    box-sizing: border-box;
+}
+
+/* Myntra's alternating column background color effect */
+.mega-column:nth-child(even) {
+    background-color: #f5f5f6;
+}
+
+.mega-column:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+/* 5. Section Headings (Pinkish-Red Accent) */
+.mega-column .category-heading,
+.mega-column h4 {
+    font-size: 12px;
+    font-weight: 700;
+    /* Exact Myntra Pink/Red Header */
+    text-transform: uppercase;
+    margin: 15px 0 10px 0;
+    letter-spacing: 0.3px;
+}
+
+
+/* 6. Subcategory Links List */
+.mega-item-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 10px 0;
+}
+
+.mega-item-list li {
+    margin-bottom: 4px;
+}
+
+.mega-item-list li a {
+    text-decoration: none;
+    color: #282c3f;
+    /* Dark Gray text */
+    font-size: 12px;
+    font-weight: 400;
+    display: block;
+    line-height: 1.4;
+    transition: font-weight 0.1s ease;
+}
+
+/* Hover Effect: Text turns bold black */
+.mega-item-list li a:hover {
+    font-weight: 700;
+    color: #000000;
+}
+
+.search {
+    flex-grow: 1;
+
+    max-width: 35%;
+
+    margin: 0 30px;
+}
+
+.search article {
+    display: flex;
+    align-items: center;
+
+    padding: 10px 16px;
+
+    background-color: var(--color-bg-neutral-light);
+
+    border: 1px solid transparent;
+
+    border-radius: 4px;
+}
+
+.search article:focus-within {
+    background-color: var(--color-bg-white);
+
+    border-color: var(--color-border-main);
+}
+
+.search i {
+    margin-right: 12px;
+
+    color: var(--color-text-muted);
+
+    font-size: 14px;
+}
+
+.search input {
+    width: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: var(--color-text-primary);
+
+    font-size: 14px;
+}
+
+.search input::placeholder {
+    color: var(--color-text-muted);
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   PROFILE
+========================================================= */
+
+.profile {
+    color: var(--color-text-body) !important;
+}
+
+.profile aside>ul {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 25px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.profile aside>ul>li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    text-align: center;
+}
+
+.profile aside>ul>li a {
+    color: var(--color-text-primary);
+
+    text-decoration: none;
+}
+
+.profile aside>ul>li p {
+    margin-top: 4px;
+
+    color: var(--color-text-primary);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   PROFILE DROPDOWN
+========================================================= */
+
+.profile-container {
+    position: relative;
+
+    cursor: pointer;
+}
+
+.profile-dropdown {
+    display: none;
+
+    position: absolute;
+
+    top: 50px;
+    right: -137.5px;
+
+    width: 250px;
+
+    padding: 15px;
+
+    background-color: var(--color-bg-white);
+
+    border-radius: 4px;
+
+    box-shadow: var(--shadow-dropdown);
+
+    z-index: 1002;
+
+    text-align: left;
+}
+
+.profile-container:hover .profile-dropdown {
+    display: block;
+}
+
+
+/* =========================================================
+   DROPDOWN HEADER
+========================================================= */
+
+.dropdown-header h4 {
+    margin: 0;
+
+    color: var(--color-text-body);
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.dropdown-header p {
+    display: block;
+
+    margin: 4px 0 12px;
+
+    color: var(--color-text-secondary);
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   LOGIN BUTTON
+========================================================= */
+
+.login-btn {
+    display: inline-block;
+
+    padding: 8px 16px;
+
+    color: var(--color-brand-primary);
+
+    border: 1px solid var(--color-border-main);
+    border-radius: 2px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition:
+        border-color 0.2s ease-in-out,
+        color 0.2s ease-in-out;
+}
+
+.login-btn:hover {
+    color: var(--color-brand-primary-hover);
+
+    border-color: var(--color-brand-primary);
+}
+
+
+/* =========================================================
+   DROPDOWN DIVIDER
+========================================================= */
+
+.profile-dropdown hr {
+    margin: 12px 0;
+
+    border: 0;
+    border-top: 1px solid var(--color-border-main);
+}
+
+
+/* =========================================================
+   DROPDOWN LINKS
+========================================================= */
+
+.dropdown-links {
+    display: flex;
+    flex-direction: column;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.dropdown-links li {
+    margin-bottom: 8px;
+}
+
+.dropdown-links li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: var(--color-text-primary);
+
+    font-size: 12px;
+
+    text-decoration: none;
+}
+
+.dropdown-links li a:hover {
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   NEW BADGE
+========================================================= */
+
+.badge-new {
+    padding: 2px 4px;
+
+    background-color: var(--color-brand-primary);
+
+    color: var(--color-bg-white);
+
+    border-radius: 2px;
+
+    font-size: 9px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+.dropdown-logout a {
+    display: block;
+
+    padding: 2px 0;
+
+    color: var(--color-brand-primary);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+.dropdown-logout a:hover {
+    color: var(--color-brand-primary-hover);
+}
+
+
+/* =========================================================
+   FLASH MESSAGE
+========================================================= */
+
+.flash-message {
+    position: fixed;
+
+    top: 0;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    padding: 12px 24px;
+
+    background-color: var(--color-brand-primary);
+
+    color: #ffffff;
+
+    border-radius: 0 0 6px 6px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    z-index: 10000;
+
+    opacity: 1;
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+}
+
+.flash-message.hide {
+    transform: translate(-50%, -20px);
+
+    opacity: 0;
+}

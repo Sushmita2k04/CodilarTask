@@ -1,0 +1,1120 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "name": "MEN",
+      "slug": "men",
+      "sections": [
+        {
+          "section_name": "Topwear",
+          "items": [
+            {
+              "name": "T-Shirts",
+              "slug": "t-shirts"
+            },
+            {
+              "name": "Casual Shirts",
+              "slug": "casual-shirts"
+            },
+            {
+              "name": "Formal Shirts",
+              "slug": "formal-shirts"
+            },
+            {
+              "name": "Sweatshirts",
+              "slug": "sweatshirts"
+            },
+            {
+              "name": "Sweaters",
+              "slug": "sweaters"
+            },
+            {
+              "name": "Jackets",
+              "slug": "jackets"
+            },
+            {
+              "name": "Blazers & Coats",
+              "slug": "blazers-coats"
+            },
+            {
+              "name": "Suits",
+              "slug": "suits"
+            },
+            {
+              "name": "Rain Jackets",
+              "slug": "rain-jackets"
+            }
+          ]
+        },
+        {
+          "section_name": "Indian & Festive Wear",
+          "items": [
+            {
+              "name": "Kurtas & Kurta Sets",
+              "slug": "kurtas-kurta-sets"
+            },
+            {
+              "name": "Sherwanis",
+              "slug": "sherwanis"
+            },
+            {
+              "name": "Nehru Jackets",
+              "slug": "nehru-jackets"
+            },
+            {
+              "name": "Dhotis",
+              "slug": "dhotis"
+            },
+            {
+              "name": "Bandhgala",
+              "slug": "bandhgala"
+            },
+            {
+              "name": "Indo-Western",
+              "slug": "indo-western"
+            },
+            {
+              "name": "Wedding Wear",
+              "slug": "wedding-wear"
+            }
+          ]
+        },
+        {
+          "section_name": "Bottomwear",
+          "items": [
+            {
+              "name": "Jeans",
+              "slug": "jeans"
+            },
+            {
+              "name": "Casual Trousers",
+              "slug": "casual-trousers"
+            },
+            {
+              "name": "Formal Trousers",
+              "slug": "formal-trousers"
+            },
+            {
+              "name": "Shorts",
+              "slug": "shorts"
+            },
+            {
+              "name": "Track Pants",
+              "slug": "track-pants"
+            },
+            {
+              "name": "Joggers",
+              "slug": "joggers"
+            },
+            {
+              "name": "Cargo Pants",
+              "slug": "cargo-pants"
+            },
+            {
+              "name": "Chinos",
+              "slug": "chinos"
+            }
+          ]
+        },
+        {
+          "section_name": "Footwear",
+          "items": [
+            {
+              "name": "Casual Shoes",
+              "slug": "casual-shoes"
+            },
+            {
+              "name": "Sports Shoes",
+              "slug": "sports-shoes"
+            },
+            {
+              "name": "Formal Shoes",
+              "slug": "formal-shoes"
+            },
+            {
+              "name": "Sneakers",
+              "slug": "sneakers"
+            },
+            {
+              "name": "Sandals & Floaters",
+              "slug": "sandals-floaters"
+            },
+            {
+              "name": "Flip Flops",
+              "slug": "flip-flops"
+            },
+            {
+              "name": "Boots",
+              "slug": "boots"
+            },
+            {
+              "name": "Socks",
+              "slug": "socks"
+            }
+          ]
+        },
+        {
+          "section_name": "Sports & Activewear",
+          "items": [
+            {
+              "name": "Sports T-Shirts",
+              "slug": "sports-t-shirts"
+            },
+            {
+              "name": "Track Pants",
+              "slug": "sports-track-pants"
+            },
+            {
+              "name": "Shorts",
+              "slug": "sports-shorts"
+            },
+            {
+              "name": "Tracksuits",
+              "slug": "tracksuits"
+            },
+            {
+              "name": "Sports Shoes",
+              "slug": "sports-shoes"
+            },
+            {
+              "name": "Gym Wear",
+              "slug": "gym-wear"
+            },
+            {
+              "name": "Swimwear",
+              "slug": "swimwear"
+            }
+          ]
+        },
+        {
+          "section_name": "Accessories",
+          "items": [
+            {
+              "name": "Watches",
+              "slug": "watches"
+            },
+            {
+              "name": "Wallets",
+              "slug": "wallets"
+            },
+            {
+              "name": "Belts",
+              "slug": "belts"
+            },
+            {
+              "name": "Sunglasses",
+              "slug": "sunglasses"
+            },
+            {
+              "name": "Caps & Hats",
+              "slug": "caps-hats"
+            },
+            {
+              "name": "Ties",
+              "slug": "ties"
+            },
+            {
+              "name": "Cufflinks",
+              "slug": "cufflinks"
+            },
+            {
+              "name": "Backpacks",
+              "slug": "backpacks"
+            },
+            {
+              "name": "Perfumes",
+              "slug": "perfumes"
+            }
+          ]
+        },
+        {
+          "section_name": "Grooming",
+          "items": [
+            {
+              "name": "Trimmers",
+              "slug": "trimmers"
+            },
+            {
+              "name": "Shavers",
+              "slug": "shavers"
+            },
+            {
+              "name": "Beard Care",
+              "slug": "beard-care"
+            },
+            {
+              "name": "Hair Care",
+              "slug": "men-hair-care"
+            },
+            {
+              "name": "Skin Care",
+              "slug": "men-skin-care"
+            },
+            {
+              "name": "Deodorants",
+              "slug": "deodorants"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "WOMEN",
+      "slug": "women",
+      "sections": [
+        {
+          "section_name": "Indian & Fusion Wear",
+          "items": [
+            {
+              "name": "Kurtas & Suits",
+              "slug": "kurtas-suits"
+            },
+            {
+              "name": "Kurtis",
+              "slug": "kurtis"
+            },
+            {
+              "name": "Sarees",
+              "slug": "sarees"
+            },
+            {
+              "name": "Lehenga Choli",
+              "slug": "lehenga-choli"
+            },
+            {
+              "name": "Ethnic Dresses",
+              "slug": "ethnic-dresses"
+            },
+            {
+              "name": "Palazzos",
+              "slug": "palazzos"
+            },
+            {
+              "name": "Sharara Sets",
+              "slug": "sharara-sets"
+            },
+            {
+              "name": "Dupattas",
+              "slug": "dupattas"
+            },
+            {
+              "name": "Ethnic Jackets",
+              "slug": "ethnic-jackets"
+            }
+          ]
+        },
+        {
+          "section_name": "Western Wear",
+          "items": [
+            {
+              "name": "Dresses",
+              "slug": "dresses"
+            },
+            {
+              "name": "Tops",
+              "slug": "tops"
+            },
+            {
+              "name": "T-Shirts",
+              "slug": "women-t-shirts"
+            },
+            {
+              "name": "Jeans",
+              "slug": "women-jeans"
+            },
+            {
+              "name": "Trousers",
+              "slug": "women-trousers"
+            },
+            {
+              "name": "Shorts",
+              "slug": "women-shorts"
+            },
+            {
+              "name": "Skirts",
+              "slug": "skirts"
+            },
+            {
+              "name": "Jumpsuits",
+              "slug": "jumpsuits"
+            },
+            {
+              "name": "Playsuits",
+              "slug": "playsuits"
+            },
+            {
+              "name": "Co-ords",
+              "slug": "co-ords"
+            }
+          ]
+        },
+        {
+          "section_name": "Footwear",
+          "items": [
+            {
+              "name": "Heels",
+              "slug": "heels"
+            },
+            {
+              "name": "Flats",
+              "slug": "flats"
+            },
+            {
+              "name": "Casual Shoes",
+              "slug": "women-casual-shoes"
+            },
+            {
+              "name": "Sports Shoes",
+              "slug": "women-sports-shoes"
+            },
+            {
+              "name": "Boots",
+              "slug": "women-boots"
+            },
+            {
+              "name": "Sandals",
+              "slug": "women-sandals"
+            },
+            {
+              "name": "Sneakers",
+              "slug": "women-sneakers"
+            },
+            {
+              "name": "Flip Flops",
+              "slug": "women-flip-flops"
+            }
+          ]
+        },
+        {
+          "section_name": "Lingerie & Sleepwear",
+          "items": [
+            {
+              "name": "Bras",
+              "slug": "bras"
+            },
+            {
+              "name": "Briefs",
+              "slug": "briefs"
+            },
+            {
+              "name": "Lingerie Sets",
+              "slug": "lingerie-sets"
+            },
+            {
+              "name": "Shapewear",
+              "slug": "shapewear"
+            },
+            {
+              "name": "Sleepwear",
+              "slug": "sleepwear"
+            },
+            {
+              "name": "Loungewear",
+              "slug": "loungewear"
+            },
+            {
+              "name": "Camisoles",
+              "slug": "camisoles"
+            },
+            {
+              "name": "Swimwear",
+              "slug": "women-swimwear"
+            }
+          ]
+        },
+        {
+          "section_name": "Beauty & Personal Care",
+          "items": [
+            {
+              "name": "Makeup",
+              "slug": "makeup"
+            },
+            {
+              "name": "Skincare",
+              "slug": "skincare"
+            },
+            {
+              "name": "Haircare",
+              "slug": "haircare"
+            },
+            {
+              "name": "Fragrances",
+              "slug": "fragrances"
+            },
+            {
+              "name": "Lipsticks",
+              "slug": "lipsticks"
+            },
+            {
+              "name": "Nail Polish",
+              "slug": "nail-polish"
+            },
+            {
+              "name": "Bath & Body",
+              "slug": "bath-body"
+            },
+            {
+              "name": "Premium Beauty",
+              "slug": "premium-beauty"
+            }
+          ]
+        },
+        {
+          "section_name": "Jewellery",
+          "items": [
+            {
+              "name": "Earrings",
+              "slug": "earrings"
+            },
+            {
+              "name": "Necklaces",
+              "slug": "necklaces"
+            },
+            {
+              "name": "Bracelets",
+              "slug": "bracelets"
+            },
+            {
+              "name": "Rings",
+              "slug": "rings"
+            },
+            {
+              "name": "Bangles",
+              "slug": "bangles"
+            },
+            {
+              "name": "Anklets",
+              "slug": "anklets"
+            },
+            {
+              "name": "Fashion Jewellery",
+              "slug": "fashion-jewellery"
+            }
+          ]
+        },
+        {
+          "section_name": "Bags & Accessories",
+          "items": [
+            {
+              "name": "Handbags",
+              "slug": "handbags"
+            },
+            {
+              "name": "Backpacks",
+              "slug": "women-backpacks"
+            },
+            {
+              "name": "Clutches",
+              "slug": "clutches"
+            },
+            {
+              "name": "Wallets",
+              "slug": "women-wallets"
+            },
+            {
+              "name": "Sunglasses",
+              "slug": "women-sunglasses"
+            },
+            {
+              "name": "Watches",
+              "slug": "women-watches"
+            },
+            {
+              "name": "Hair Accessories",
+              "slug": "hair-accessories"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "KIDS",
+      "slug": "kids",
+      "sections": [
+        {
+          "section_name": "Boys Clothing",
+          "items": [
+            {
+              "name": "T-Shirts",
+              "slug": "boys-t-shirts"
+            },
+            {
+              "name": "Shirts",
+              "slug": "boys-shirts"
+            },
+            {
+              "name": "Jeans",
+              "slug": "boys-jeans"
+            },
+            {
+              "name": "Trousers",
+              "slug": "boys-trousers"
+            },
+            {
+              "name": "Shorts",
+              "slug": "boys-shorts"
+            },
+            {
+              "name": "Ethnic Wear",
+              "slug": "boys-ethnic-wear"
+            },
+            {
+              "name": "Jackets",
+              "slug": "boys-jackets"
+            },
+            {
+              "name": "Nightwear",
+              "slug": "boys-nightwear"
+            }
+          ]
+        },
+        {
+          "section_name": "Girls Clothing",
+          "items": [
+            {
+              "name": "Dresses",
+              "slug": "girls-dresses"
+            },
+            {
+              "name": "Tops",
+              "slug": "girls-tops"
+            },
+            {
+              "name": "T-Shirts",
+              "slug": "girls-t-shirts"
+            },
+            {
+              "name": "Skirts",
+              "slug": "girls-skirts"
+            },
+            {
+              "name": "Jeans",
+              "slug": "girls-jeans"
+            },
+            {
+              "name": "Lehenga Choli",
+              "slug": "girls-lehenga-choli"
+            },
+            {
+              "name": "Party Wear",
+              "slug": "girls-party-wear"
+            },
+            {
+              "name": "Jumpsuits",
+              "slug": "girls-jumpsuits"
+            }
+          ]
+        },
+        {
+          "section_name": "Footwear",
+          "items": [
+            {
+              "name": "Casual Shoes",
+              "slug": "kids-casual-shoes"
+            },
+            {
+              "name": "Sports Shoes",
+              "slug": "kids-sports-shoes"
+            },
+            {
+              "name": "Sandals",
+              "slug": "kids-sandals"
+            },
+            {
+              "name": "Flats",
+              "slug": "kids-flats"
+            },
+            {
+              "name": "School Shoes",
+              "slug": "school-shoes"
+            },
+            {
+              "name": "Flip Flops",
+              "slug": "kids-flip-flops"
+            }
+          ]
+        },
+        {
+          "section_name": "Toys & Games",
+          "items": [
+            {
+              "name": "Soft Toys",
+              "slug": "soft-toys"
+            },
+            {
+              "name": "Action Figures",
+              "slug": "action-figures"
+            },
+            {
+              "name": "Board Games",
+              "slug": "board-games"
+            },
+            {
+              "name": "Educational Toys",
+              "slug": "educational-toys"
+            },
+            {
+              "name": "Remote Control Toys",
+              "slug": "remote-control-toys"
+            },
+            {
+              "name": "Building Blocks",
+              "slug": "building-blocks"
+            }
+          ]
+        },
+        {
+          "section_name": "Kids Accessories",
+          "items": [
+            {
+              "name": "School Bags",
+              "slug": "school-bags"
+            },
+            {
+              "name": "Backpacks",
+              "slug": "kids-backpacks"
+            },
+            {
+              "name": "Watches",
+              "slug": "kids-watches"
+            },
+            {
+              "name": "Caps",
+              "slug": "kids-caps"
+            },
+            {
+              "name": "Sunglasses",
+              "slug": "kids-sunglasses"
+            },
+            {
+              "name": "Hair Accessories",
+              "slug": "kids-hair-accessories"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "HOME",
+      "slug": "home",
+      "sections": [
+        {
+          "section_name": "Bed Linen & Furnishing",
+          "items": [
+            {
+              "name": "Bedsheets",
+              "slug": "bedsheets"
+            },
+            {
+              "name": "Bedding Sets",
+              "slug": "bedding-sets"
+            },
+            {
+              "name": "Blankets",
+              "slug": "blankets"
+            },
+            {
+              "name": "Pillows",
+              "slug": "pillows"
+            },
+            {
+              "name": "Cushions",
+              "slug": "cushions"
+            },
+            {
+              "name": "Bed Covers",
+              "slug": "bed-covers"
+            },
+            {
+              "name": "Curtains",
+              "slug": "curtains"
+            }
+          ]
+        },
+        {
+          "section_name": "Home Décor",
+          "items": [
+            {
+              "name": "Wall Décor",
+              "slug": "wall-decor"
+            },
+            {
+              "name": "Mirrors",
+              "slug": "mirrors"
+            },
+            {
+              "name": "Clocks",
+              "slug": "clocks"
+            },
+            {
+              "name": "Vases",
+              "slug": "vases"
+            },
+            {
+              "name": "Showpieces",
+              "slug": "showpieces"
+            },
+            {
+              "name": "Candles",
+              "slug": "candles"
+            },
+            {
+              "name": "Plants & Planters",
+              "slug": "plants-planters"
+            }
+          ]
+        },
+        {
+          "section_name": "Kitchen & Dining",
+          "items": [
+            {
+              "name": "Dinnerware",
+              "slug": "dinnerware"
+            },
+            {
+              "name": "Cups & Mugs",
+              "slug": "cups-mugs"
+            },
+            {
+              "name": "Cookware",
+              "slug": "cookware"
+            },
+            {
+              "name": "Bakeware",
+              "slug": "bakeware"
+            },
+            {
+              "name": "Kitchen Storage",
+              "slug": "kitchen-storage"
+            },
+            {
+              "name": "Water Bottles",
+              "slug": "water-bottles"
+            }
+          ]
+        },
+        {
+          "section_name": "Bath",
+          "items": [
+            {
+              "name": "Bath Towels",
+              "slug": "bath-towels"
+            },
+            {
+              "name": "Hand Towels",
+              "slug": "hand-towels"
+            },
+            {
+              "name": "Bath Mats",
+              "slug": "bath-mats"
+            },
+            {
+              "name": "Bath Robes",
+              "slug": "bath-robes"
+            },
+            {
+              "name": "Shower Curtains",
+              "slug": "shower-curtains"
+            }
+          ]
+        },
+        {
+          "section_name": "Lighting",
+          "items": [
+            {
+              "name": "Table Lamps",
+              "slug": "table-lamps"
+            },
+            {
+              "name": "Floor Lamps",
+              "slug": "floor-lamps"
+            },
+            {
+              "name": "Wall Lamps",
+              "slug": "wall-lamps"
+            },
+            {
+              "name": "Ceiling Lamps",
+              "slug": "ceiling-lamps"
+            },
+            {
+              "name": "String Lights",
+              "slug": "string-lights"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "BEAUTY",
+      "slug": "beauty",
+      "sections": [
+        {
+          "section_name": "Makeup",
+          "items": [
+            {
+              "name": "Lipstick",
+              "slug": "lipstick"
+            },
+            {
+              "name": "Foundation",
+              "slug": "foundation"
+            },
+            {
+              "name": "Concealer",
+              "slug": "concealer"
+            },
+            {
+              "name": "Mascara",
+              "slug": "mascara"
+            },
+            {
+              "name": "Eyeliner",
+              "slug": "eyeliner"
+            },
+            {
+              "name": "Blush",
+              "slug": "blush"
+            },
+            {
+              "name": "Makeup Brushes",
+              "slug": "makeup-brushes"
+            }
+          ]
+        },
+        {
+          "section_name": "Skincare",
+          "items": [
+            {
+              "name": "Face Wash",
+              "slug": "face-wash"
+            },
+            {
+              "name": "Moisturizers",
+              "slug": "moisturizers"
+            },
+            {
+              "name": "Serums",
+              "slug": "serums"
+            },
+            {
+              "name": "Sunscreen",
+              "slug": "sunscreen"
+            },
+            {
+              "name": "Face Masks",
+              "slug": "face-masks"
+            },
+            {
+              "name": "Eye Care",
+              "slug": "eye-care"
+            }
+          ]
+        },
+        {
+          "section_name": "Haircare",
+          "items": [
+            {
+              "name": "Shampoo",
+              "slug": "shampoo"
+            },
+            {
+              "name": "Conditioner",
+              "slug": "conditioner"
+            },
+            {
+              "name": "Hair Oil",
+              "slug": "hair-oil"
+            },
+            {
+              "name": "Hair Serum",
+              "slug": "hair-serum"
+            },
+            {
+              "name": "Hair Styling",
+              "slug": "hair-styling"
+            }
+          ]
+        },
+        {
+          "section_name": "Fragrances",
+          "items": [
+            {
+              "name": "Perfumes",
+              "slug": "beauty-perfumes"
+            },
+            {
+              "name": "Body Mists",
+              "slug": "body-mists"
+            },
+            {
+              "name": "Deodorants",
+              "slug": "beauty-deodorants"
+            },
+            {
+              "name": "Gift Sets",
+              "slug": "beauty-gift-sets"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "GENZ",
+      "slug": "genz",
+      "sections": [
+        {
+          "section_name": "Trending Fashion",
+          "items": [
+            {
+              "name": "Oversized T-Shirts",
+              "slug": "oversized-t-shirts"
+            },
+            {
+              "name": "Crop Tops",
+              "slug": "crop-tops"
+            },
+            {
+              "name": "Cargo Pants",
+              "slug": "cargo-pants"
+            },
+            {
+              "name": "Baggy Jeans",
+              "slug": "baggy-jeans"
+            },
+            {
+              "name": "Co-ords",
+              "slug": "genz-co-ords"
+            },
+            {
+              "name": "Graphic Tees",
+              "slug": "graphic-tees"
+            }
+          ]
+        },
+        {
+          "section_name": "Streetwear",
+          "items": [
+            {
+              "name": "Hoodies",
+              "slug": "hoodies"
+            },
+            {
+              "name": "Bomber Jackets",
+              "slug": "bomber-jackets"
+            },
+            {
+              "name": "Cargo Joggers",
+              "slug": "cargo-joggers"
+            },
+            {
+              "name": "Street Sneakers",
+              "slug": "street-sneakers"
+            }
+          ]
+        },
+        {
+          "section_name": "Accessories",
+          "items": [
+            {
+              "name": "Caps",
+              "slug": "genz-caps"
+            },
+            {
+              "name": "Sunglasses",
+              "slug": "genz-sunglasses"
+            },
+            {
+              "name": "Crossbody Bags",
+              "slug": "crossbody-bags"
+            },
+            {
+              "name": "Chains",
+              "slug": "chains"
+            },
+            {
+              "name": "Rings",
+              "slug": "genz-rings"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "STUDIO",
+      "slug": "studio",
+      "sections": [
+        {
+          "section_name": "Fashion Stories",
+          "items": [
+            {
+              "name": "Latest Trends",
+              "slug": "latest-trends"
+            },
+            {
+              "name": "Celebrity Style",
+              "slug": "celebrity-style"
+            },
+            {
+              "name": "Street Style",
+              "slug": "street-style"
+            },
+            {
+              "name": "Festive Fashion",
+              "slug": "festive-fashion"
+            }
+          ]
+        },
+        {
+          "section_name": "Shop By Occasion",
+          "items": [
+            {
+              "name": "Wedding Wear",
+              "slug": "studio-wedding-wear"
+            },
+            {
+              "name": "Party Wear",
+              "slug": "studio-party-wear"
+            },
+            {
+              "name": "Office Wear",
+              "slug": "studio-office-wear"
+            },
+            {
+              "name": "Casual Wear",
+              "slug": "studio-casual-wear"
+            }
+          ]
+        },
+        {
+          "section_name": "Featured",
+          "items": [
+            {
+              "name": "New Arrivals",
+              "slug": "new-arrivals"
+            },
+            {
+              "name": "Trending Now",
+              "slug": "trending-now"
+            },
+            {
+              "name": "Best Sellers",
+              "slug": "best-sellers"
+            },
+            {
+              "name": "Sale",
+              "slug": "sale"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
