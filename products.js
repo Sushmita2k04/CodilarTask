@@ -1,65 +1,87 @@
 document.addEventListener('DOMContentLoaded', async () => {
-    // 1. Get query parameters from URL (e.g. plp.php?category=beauty or plp.php?gender=women)
+    // 1. Get query parameters from URL safely
     const urlParams = new URLSearchParams(window.location.search);
-    const selectedCategory = urlParams.get('category');
-    const selectedGender = urlParams.get('gender');
+    const selectedGender = urlParams.get('gender') || 'all';
+    const selectedCategory = urlParams.get('category') || 'all';
 
-    let allProducts = [];
+    // 2. USD to INR Exchange Rate
+    const USD_TO_INR = 83;
+
+    // 3. Map URL slugs to DummyJSON API categories
+    const categoryMap = {
+        "t-shirts": "mens-shirts",
+        "casual-shirts": "mens-shirts",
+        "formal-shirts": "mens-shirts",
+        "shirts": "mens-shirts",
+        "jeans": "mens-shirts",
+        "casual-shoes": "mens-shoes",
+        "sports-shoes": "mens-shoes",
+        "boots": "mens-shoes",
+        "watches": "mens-watches",
+        "dresses": "womens-dresses",
+        "tops": "tops",
+        "heels": "womens-shoes",
+        "sandals": "womens-shoes",
+        "flats": "womens-shoes",
+        "handbags": "womens-bags",
+        "lipstick": "beauty",
+        "foundation": "beauty",
+        "makeup": "beauty",
+        "fragrances": "fragrances"
+    };
 
     try {
-        // 2. Fetch products directly from DummyJSON API (fetching 100 items)
+        // 4. Fetch products directly from DummyJSON API
         const response = await fetch('https://dummyjson.com/products?limit=100');
         if (!response.ok) throw new Error('Failed to fetch API data');
 
         const data = await response.json();
-        allProducts = data.products;
+        const allProducts = data.products || [];
 
-        // 3. Filter products by selected category (or display all if category is 'all')
+        // 5. Filter products by selected category
         let filteredProducts = allProducts;
-        if (selectedCategory && selectedCategory !== 'all') {
-            filteredProducts = allProducts.filter(item =>
-                item.category.toLowerCase() === selectedCategory.toLowerCase()
+        if (selectedCategory && selectedCategory.toLowerCase() !== "all") {
+            const apiCategory = categoryMap[selectedCategory] || selectedCategory;
+            filteredProducts = allProducts.filter(product =>
+                product.category.toLowerCase() === apiCategory.toLowerCase()
             );
         }
 
-        // Fallback: If no products match the exact category, display the whole list
+        // Fallback: If no products match, fall back to all products
         if (filteredProducts.length === 0) {
             filteredProducts = allProducts;
         }
 
-        // 4. Update Header & Breadcrumb
+        // 6. Render Page Elements
         updateHeaders(selectedGender, selectedCategory, filteredProducts.length);
-
-        // 5. Build Dynamic Sidebar Filters (Categories & Brands)
         buildSidebarFilters(allProducts, selectedCategory);
+        renderProductGrid(filteredProducts, USD_TO_INR);
 
-        // 6. Render Product Grid Cards
-        renderProductGrid(filteredProducts);
-
-        // 7. Attach Interactive Events (Sorting, Price Slider, Clear)
-        initEvents(filteredProducts);
+        // 7. Attach Event Listeners
+        initEvents(filteredProducts, selectedGender, USD_TO_INR);
 
     } catch (error) {
         console.error('Error fetching DummyJSON products:', error);
     }
 });
 
+// Update Header Titles and Breadcrumb safely
 function updateHeaders(gender, category, count) {
     const breadcrumbCategory = document.getElementById('breadcrumb-category');
     const pageTitle = document.getElementById('page-title');
     const productCount = document.getElementById('product-count');
 
-    const formattedCat = category.charAt(0).toUpperCase() + category.slice(1);
-    const formattedGender = gender.toUpperCase();
+    const formattedCat = category ? category.charAt(0).toUpperCase() + category.slice(1) : 'All';
+    const formattedGender = gender ? gender.toUpperCase() : 'ALL';
 
     if (breadcrumbCategory) breadcrumbCategory.textContent = `${formattedGender} / ${formattedCat}`;
     if (pageTitle) pageTitle.textContent = `${formattedCat} Items`;
     if (productCount) productCount.textContent = `- ${count} items`;
 }
 
-
+// Build Dynamic Sidebar Checkbox Groups
 function buildSidebarFilters(products, activeCategory) {
-    // Extract unique categories
+    // Categories Group
     const categoriesContainer = document.querySelector('.filter-group-categories');
     if (categoriesContainer) {
         const categories = [...new Set(products.map(p => p.category))];
@@ -79,7 +101,7 @@ function buildSidebarFilters(products, activeCategory) {
         categoriesContainer.innerHTML = catHTML;
     }
 
-    // Extract unique brands
+    // Brands Group
     const brandsContainer = document.querySelector('.filter-group-brands');
     if (brandsContainer) {
         const brands = [...new Set(products.map(p => p.brand).filter(Boolean))].slice(0, 8);
@@ -104,8 +126,8 @@ function buildSidebarFilters(products, activeCategory) {
     }
 }
 
-
-function renderProductGrid(products) {
+// Render Product Cards Grid (With USD to INR Conversion)
+function renderProductGrid(products, rate) {
     const grid = document.getElementById('product-grid');
     if (!grid) return;
 
@@ -117,10 +139,11 @@ function renderProductGrid(products) {
     }
 
     products.forEach(product => {
-        // Calculate original price prior to discount
-        const originalPrice = (product.price / (1 - (product.discountPercentage / 100))).toFixed(2);
+        // Convert prices to INR Rupees
+        const priceINR = Math.round(product.price * rate);
+        const originalPriceUSD = product.price / (1 - (product.discountPercentage / 100));
+        const originalPriceINR = Math.round(originalPriceUSD * rate);
 
-        // Randomly select badge types for visual fidelity
         let badgeHTML = '';
         if (product.stock < 10) {
             badgeHTML = `<span class="tag-badge new">LOW STOCK</span>`;
@@ -132,7 +155,6 @@ function renderProductGrid(products) {
 
         const card = document.createElement('div');
         card.className = 'product-card';
-
         card.innerHTML = `
             <div class="image-container">
                 <img src="${product.thumbnail}" alt="${product.title}">
@@ -148,43 +170,52 @@ function renderProductGrid(products) {
                 <h3 class="brand-name">${product.brand || 'Generic'}</h3>
                 <p class="product-title">${product.title}</p>
                 <div class="price-row">
-                    <span class="current-price">$${product.price}</span>
-                    <span class="original-price">$${originalPrice}</span>
+                    <span class="current-price">₹${priceINR.toLocaleString('en-IN')}</span>
+                    <span class="original-price">₹${originalPriceINR.toLocaleString('en-IN')}</span>
                     <span class="discount-percentage">(${Math.round(product.discountPercentage)}% OFF)</span>
                 </div>
             </div>
         `;
-
         grid.appendChild(card);
     });
 }
 
-function initEvents(productsData) {
+// Attach Event Listeners
+function initEvents(productsData, selectedGender, rate) {
     let currentProducts = [...productsData];
 
-    // Price Slider Listener
+    // Price Slider Listener (in Rupees)
     const priceRange = document.getElementById('price-range');
     const priceValue = document.getElementById('price-value');
 
     if (priceRange && priceValue) {
-        priceRange.addEventListener('input', (e) => {
-            const maxPrice = parseFloat(e.target.value);
-            priceValue.textContent = `$${maxPrice}`;
+        // Set range inputs in INR (0 to 5,00,000 INR)
+        priceRange.min = 0;
+        priceRange.max = 500000;
+        priceRange.step = 500;
+        priceRange.value = 500000;
+        priceValue.textContent = `₹5,00,000`;
 
-            const filtered = productsData.filter(p => p.price <= maxPrice);
-            renderProductGrid(filtered);
+        priceRange.addEventListener('input', (e) => {
+            const maxPriceINR = parseFloat(e.target.value);
+            priceValue.textContent = `₹${maxPriceINR.toLocaleString('en-IN')}`;
+
+            // Convert back to USD to filter original API product objects
+            const maxPriceUSD = maxPriceINR / rate;
+            const filtered = productsData.filter(p => p.price <= maxPriceUSD);
+            renderProductGrid(filtered, rate);
         });
     }
 
-    // Category Change Listener
+    // Category Change Listener (Redirects with updated query parameter)
     document.addEventListener('change', (e) => {
         if (e.target.classList.contains('category-checkbox')) {
             const selectedCat = e.target.value;
-            window.location.href = `plp.php?category=${selectedCat}`;
+            window.location.href = `products.php?gender=${encodeURIComponent(selectedGender)}&category=${encodeURIComponent(selectedCat)}`;
         }
     });
 
-    // Sort By Selector
+    // Sort By Selector Listener
     const sortSelect = document.getElementById('sort-select');
     if (sortSelect) {
         sortSelect.addEventListener('change', (e) => {
@@ -195,7 +226,7 @@ function initEvents(productsData) {
             if (val === 'high') sorted.sort((a, b) => b.price - a.price);
             if (val === 'rating') sorted.sort((a, b) => b.rating - a.rating);
 
-            renderProductGrid(sorted);
+            renderProductGrid(sorted, rate);
         });
     }
-}
+} s
