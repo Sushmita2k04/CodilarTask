@@ -1,0 +1,199 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pc: #25272f;
+    --shade: #ebe8e8;
+    --pinky: #FF3F6C;
+}
+
+body {
+
+    font-family: Figtree-Regular, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.login-page {
+    min-height: 100vh;
+
+    padding-top: 78px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    background: linear-gradient(110deg,
+            #fce6eb,
+            #fdf5e8);
+}
+
+
+
+.login-card {
+    width: 385px;
+    height: 100vh;
+
+    margin-top: 28px;
+
+    padding: 58px 38px;
+
+    background-color: white;
+}
+
+
+/* HEADING */
+
+.login-card h1 {
+    margin-bottom: 15px;
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+
+/* DESCRIPTION */
+
+.description {
+    margin-bottom: 25px;
+
+    color: #777;
+
+    font-size: 11px;
+}
+
+
+.login-card input {
+    width: 100%;
+    height: 38px;
+
+    padding: 5px 12px;
+    margin: 6px 0;
+
+    border: 1px solid #d5d5d5;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 11px;
+}
+
+.login-card input:focus {
+    border-color: var(--pinky);
+}
+
+
+
+.login-card form button {
+    width: 100%;
+    height: 38px;
+
+    margin-top: 18px;
+
+    border: none;
+
+    background-color: var(--pinky);
+
+    color: white;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+
+.help-text {
+    margin-top: 30px;
+    font-size: 11px;
+}
+
+.help-text a {
+    margin-left: 8px;
+
+    color: var(--pinky);
+
+    text-decoration: none;
+
+    font-weight: 700;
+}
+
+
+.create-account {
+    width: 100%;
+    height: 44px;
+
+    margin-top: 45px;
+
+    background-color: white;
+
+    border: 1px solid var(--pinky);
+
+    color: var(--pinky);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+@media (max-width: 900px) {
+
+    .navigation {
+        gap: 15px;
+    }
+
+    .search-box {
+        width: 300px;
+    }
+
+    .profile {
+        margin-left: 15px;
+        gap: 15px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .navbar {
+        height: 65px;
+        padding: 0 15px;
+    }
+
+    .logo {
+        width: auto;
+    }
+
+    .logo-m {
+        font-size: 32px;
+    }
+
+    .navigation {
+        display: none;
+    }
+
+    .search-box {
+        display: none;
+    }
+
+    .profile {
+        margin-left: auto;
+    }
+
+    .login-page {
+        padding-top: 65px;
+    }
+
+    .login-card {
+        width: 100%;
+        min-height: calc(100vh - 65px);
+
+        margin-top: 0;
+
+        padding: 45px 25px;
+    }
+}
