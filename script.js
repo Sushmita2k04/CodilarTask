@@ -1,203 +1,77 @@
 document.addEventListener("DOMContentLoaded", () => {
+    // Waits until the HTML page is completely loaded
 
-    const imageCarousel = document.getElementById("carouselContainer");
-    const imagePrevButton = document.querySelector(".prev");
-    const imageNextButton = document.querySelector(".next");
-    const dotsContainer = document.getElementById("dots");
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const navigation = document.querySelector('.navigation');
 
-    let currentIndex = 1;
-
-    const images = [
-        { index: 1, url: "./assets/one.jpg", title: "hrx" },
-        { index: 2, url: "./assets/two.jpg", title: "hrx1" },
-        { index: 3, url: "./assets/three.png", title: "hrx2" },
-        { index: 4, url: "./assets/four.jpg", title: "hrx3" }
-    ];
-
-    if (imageCarousel && dotsContainer) {
-        // Create navigation dots
-        images.forEach((image, index) => {
-            const dot = document.createElement("span");
-            dot.classList.add("dot");
-            if (index === 0) dot.classList.add("active");
-
-            dot.addEventListener("click", () => {
-                currentIndex = index + 1;
-                showImageSlide();
-            });
-
-            dotsContainer.appendChild(dot);
+    if (hamburgerBtn && navigation) {
+        hamburgerBtn.addEventListener('click', () => {
+            navigation.classList.toggle('active');
         });
-
-        // Add cloned last image (for seamless loop)
-        const lastImage = document.createElement("img");
-        lastImage.src = images[images.length - 1].url;
-        lastImage.alt = images[images.length - 1].title;
-        imageCarousel.appendChild(lastImage);
-
-        // Add original images
-        images.forEach((image) => {
-            const img = document.createElement("img");
-            img.src = image.url;
-            img.alt = image.title;
-            imageCarousel.appendChild(img);
-        });
-
-        // Add cloned first image (for seamless loop)
-        const firstImage = document.createElement("img");
-        firstImage.src = images[0].url;
-        firstImage.alt = images[0].title;
-        imageCarousel.appendChild(firstImage);
-
-        // Set initial position
-        imageCarousel.style.transform = `translateX(-${currentIndex * 100}%)`;
-
-        function updateDots() {
-            const dots = document.querySelectorAll(".dot");
-            dots.forEach(dot => dot.classList.remove("active"));
-
-            let dotIndex = currentIndex - 1;
-            if (dotIndex < 0) dotIndex = images.length - 1;
-            if (dotIndex >= images.length) dotIndex = 0;
-
-            if (dots[dotIndex]) {
-                dots[dotIndex].classList.add("active");
-            }
-        }
-
-        function showImageSlide() {
-            imageCarousel.style.transition = "transform 0.5s ease-in-out infinite";
-            imageCarousel.style.transform = `translateX(-${currentIndex * 100}%)`;
-            updateDots();
-        }
-
-        if (imageNextButton) {
-            imageNextButton.addEventListener("click", () => {
-                currentIndex++;
-                showImageSlide();
-            });
-        }
-
-        if (imagePrevButton) {
-            imagePrevButton.addEventListener("click", () => {
-                currentIndex--;
-                showImageSlide();
-            });
-        }
-
-        // 7. Infinite loop
-        imageCarousel.addEventListener(
-            "transitionend",
-            () => {
-
-                if (
-                    currentIndex === images.length + 1
-                ) {
-
-                    imageCarousel.style.transition =
-                        "none";
-
-                    currentIndex = 1;
-
-                    imageCarousel.style.transform =
-                        `translateX(-${currentIndex * 100}%)`;
-
-                }
-
-
-                // When going before first image
-                if (
-                    currentIndex === 0
-                ) {
-
-                    imageCarousel.style.transition =
-                        "none";
-
-                    currentIndex =
-                        images.length;
-
-                    imageCarousel.style.transform =
-                        `translateX(-${currentIndex * 100}%)`;
-
-                }
-
-            }
-        );
-
-        // Auto slide every 3 seconds
-        setInterval(() => {
-            currentIndex++;
-            showImageSlide();
-        }, 3000);
     }
 
+    // Swiper Carousel Initialization
+    const swiper = new Swiper('.mySwiper', {
+        loop: true,
+        autoplay: {
+            delay: 3000,
+            disableOnInteraction: false,
+        },
+        pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+        },
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
+    });
 
-    /* =========================================================
-       2. FETCH CATEGORY CARDS FROM FAKESTORE API
-       ========================================================= */
     const categoryContainer = document.getElementById("categoryContainer");
 
     async function fetchCategories() {
         if (!categoryContainer) return;
 
         try {
-            const response = await fetch("https://fakestoreapi.com/products");
-            const products = await response.json();
+            // 1. Fetch products from DummyJSON API
+            const response = await fetch("https://dummyjson.com/products?limit=0");
+            const data = await response.json();
+            const products = data.products; // Access array inside response
 
-            // Extract unique categories
-            const categories = [...new Set(products.map(product => product.category))];
+            // 2. Extract unique categories using Set
+            const categories = [...new Set(products.map(item => item.category))];
 
-            categories.forEach(category => {
-                const product = products.find(item => item.category === category);
-                const card = document.createElement("div");
-                card.classList.add("category-card");
+            // 3. Render unique category cards
+            categoryContainer.innerHTML = categories.map(currentCategory => {
+                // Find first product in this category to grab thumbnail image
+                const product = products.find(item => item.category === currentCategory);
 
-                card.innerHTML = `
-                    <img src="${product.image}" alt="${category}">
-                    <div class="category-info">
-                        <h3>${category}</h3>
-                        <h4>30-70% OFF</h4>
-                        <p>Shop Now</p>
+                return `
+                    <div class="category-card">
+                        <img src="${product?.thumbnail || ''}" alt="${currentCategory}">
+                        <div class="category-info">
+                            <h3 style="text-transform: capitalize;">${currentCategory}</h3>
+                            <h4>UP TO ${product?.discountPercentage || 0}% OFF</h4>
+                            <p>Shop Now</p>
+                        </div>
                     </div>
                 `;
-
-                categoryContainer.appendChild(card);
-            });
+            }).join('');
         } catch (error) {
-            console.error("Error fetching FakeStore products:", error);
+            console.error("Error fetching categories:", error);
         }
     }
 
-    // Call once
-    fetchCategories();
-    fetchCategories();
-    fetchCategories();
-    fetchCategories();
-    fetchCategories();
-
-
-
-    /* =========================================================
-       3. FETCH AND RENDER MEGAMENU FROM megamenu.json
-       ========================================================= */
     async function loadMegaMenu() {
         try {
             const response = await fetch("./api/megamenu.json");
-            if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
-
-
-
             const result = await response.json();
 
-            console.log(result);
-            console.log(result.data)
             if (result.success && Array.isArray(result.data)) {
                 renderNavigation(result.data);
-            } else {
-                console.error("Invalid megamenu JSON structure:", result);
             }
         } catch (error) {
-            console.error("Error loading megamenu.json:", error);
+            console.error("Error loading mega menu:", error);
         }
     }
 
@@ -208,37 +82,41 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        navMenu.innerHTML = ""; // Clear fallback items
+        navMenu.innerHTML = ""; // Clear fallback elements
 
         categoriesData.forEach(category => {
             const li = document.createElement("li");
             li.className = `nav-item nav-${category.slug.toLowerCase()}`;
 
-            // Top-level Navigation Link
+            // Top-level Nav Link
             const mainLink = document.createElement("a");
             mainLink.className = "nav-link";
             mainLink.href = `products.php?gender=${category.slug}`;
 
-            if (category.slug.toLowerCase() === "studio") {
+            // Preserve special tags like <sup id="sup">NEW</sup> for STUDIO
+            if (category.slug === "studio") {
                 mainLink.innerHTML = `${category.name} <sup id="sup">NEW</sup>`;
             } else {
                 mainLink.textContent = category.name;
             }
 
-            // Mega Menu Dropdown Container
+            // Mega Menu Wrapper
             const megaMenu = document.createElement("div");
             megaMenu.className = "mega-menu";
 
+            // Render Sub-Sections (Topwear, Bottomwear, etc.)
             if (Array.isArray(category.sections)) {
                 category.sections.forEach(section => {
                     const column = document.createElement("div");
                     column.className = "mega-column";
 
+                    // Section Title / Heading
                     const heading = document.createElement("h4");
                     heading.className = "category-heading";
                     heading.textContent = section.section_name;
                     column.appendChild(heading);
 
+                    // Section Items wrapped in a list
                     if (Array.isArray(section.items)) {
                         const itemList = document.createElement("ul");
                         itemList.className = "mega-item-list";
@@ -267,7 +145,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Trigger Mega Menu Fetch
-    loadMegaMenu();
-
+    // Execute functions
+    fetchCategories();
+    loadMegaMenu(); // Added execution here
 });

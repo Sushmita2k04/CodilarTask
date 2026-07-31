@@ -30,6 +30,12 @@ unset($_SESSION['status_message']);
     <link rel="stylesheet" href="style/footer.css">
     <link rel="stylesheet" href="style/products.css">
     <link rel="shortcut icon" href="./assets/logo.png" type="image/x-icon">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
 </head>
@@ -49,69 +55,25 @@ unset($_SESSION['status_message']);
         <?php include 'navbar.php'; ?>
         <section class="discount"><img src="./assets/discount.jpg" alt="discount"></section>
 
-        <section class="carosel-parent">
-            <div class="carousel">
-                <button class="prev">&#10094;</button>
-                <div class="carousel-container" id="carouselContainer">
-                    <!-- Images dynamically added -->
-                </div>
-                <button class="next">&#10095;</button>
-            </div>
-        </section>
-
-        <!-- Dots -->
-        <div class="dots" id="dots"></div>
-
-        <section class="offer-section">
-            <div class="offer-slide active">
-                <img src="./assets/offer.gif" alt="BOBCARD">
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide"><img src="./assets/one.jpg" alt="hrx"></div>
+                <div class="swiper-slide"><img src="./assets/two.jpg" alt="hrx1"></div>
+                <div class="swiper-slide"><img src="./assets/three.png" alt="hrx2"></div>
+                <div class="swiper-slide"><img src="./assets/four.jpg" alt="hrx3"></div>
             </div>
 
-
-
-            <!-- <button class="offer-next" id="offerNext">❯</button> -->
+            <!-- Pagination & Navigation Controls -->
+            <div class="swiper-pagination"></div>
+            <!-- <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div> -->
+        </div>
         </section>
 
         <section class="shop-category">
             <h2>SHOP BY CATEGORY</h2>
 
-            <div class="category-grid" id="categoryContainer">
-                <div class="category-card">
-                    <img src="./assets/one.jpg" alt="Ethnic Wear">
-                    <div class="category-info">
-                        <h3>Ethnic Wear</h3>
-                        <h4>50-80% OFF</h4>
-                        <p>Shop Now</p>
-                    </div>
-                </div>
-
-                <div class="category-card">
-                    <img src="./assets/two.jpg" alt="Casual Wear">
-                    <div class="category-info">
-                        <h3>Casual Wear</h3>
-                        <h4>40-80% OFF</h4>
-                        <p>Shop Now</p>
-                    </div>
-                </div>
-
-                <div class="category-card">
-                    <img src="./assets/three.png" alt="Men's Activewear">
-                    <div class="category-info">
-                        <h3>Men's Activewear</h3>
-                        <h4>30-70% OFF</h4>
-                        <p>Shop Now</p>
-                    </div>
-                </div>
-
-                <div class="category-card">
-                    <img src="./assets/four.jpg" alt="Women's Activewear">
-                    <div class="category-info">
-                        <h3>Women's Activewear</h3>
-                        <h4>30-70% OFF</h4>
-                        <p>Shop Now</p>
-                    </div>
-                </div>
-            </div>
+            <div class="category-grid" id="categoryContainer"> </div>
         </section>
     </main>
     <?php
