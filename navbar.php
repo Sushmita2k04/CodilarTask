@@ -8,7 +8,6 @@ if (session_status() === PHP_SESSION_NONE) {
 $isLoggedIn = isset($_SESSION['user_id']);
 $userEmail = $_SESSION['user_email'] ?? '';
 ?>
-
 <nav class="navbar">
     <section class="logo">
         <picture>
@@ -19,38 +18,11 @@ $userEmail = $_SESSION['user_email'] ?? '';
     </section>
 
     <section class="navigation">
-        <ul id="nav-menu" class="nav-menu">
-            <li class="nav-item nav-men">
-                <a href="#">MEN</a>
-                <div class="mega-menu"></div>
-            </li>
-            <li class="nav-item nav-women">
-                <a href="#">WOMEN</a>
-                <div class="mega-menu"></div>
-            </li>
-            <li class="nav-item nav-kids">
-                <a href="#">KIDS</a>
-                <div class="mega-menu"></div>
-            </li>
-            <li class="nav-item nav-home">
-                <a href="#">HOME</a>
-                <div class="mega-menu"></div>
-            </li>
-            <li class="nav-item nav-beauty">
-                <a href="#">BEAUTY</a>
-                <div class="mega-menu"></div>
-            </li>
-            <li class="nav-item nav-genz">
-                <a href="#">GENZ</a>
-                <div class="mega-menu"></div>
-            </li>
-            <li class="nav-item nav-studio">
-                <a href="#">
-                    STUDIO <sup id="sup">NEW</sup>
-                </a>
-                <div class="mega-menu"></div>
-            </li>
+
+        <ul class="nav-menu" id="nav-menu">
+            <!-- Content will be populated dynamically via JavaScript -->
         </ul>
+
     </section>
 
     <section class="search">
@@ -78,7 +50,7 @@ $userEmail = $_SESSION['user_email'] ?? '';
                     <?php endif; ?>
 
                     <!-- HOVER DROPDOWN CONTAINER -->
-                    <div class="profile-dropdown">
+                    <div class="profile-dropdown" id="profile-dropdown">
                         <div class="dropdown-header">
                             <?php if ($isLoggedIn): ?>
                                 <h4>Hello
@@ -129,10 +101,15 @@ $userEmail = $_SESSION['user_email'] ?? '';
                 </li>
 
                 <li>
-                    <a href="bag.php"><i class="fa-solid fa-bag-shopping"></i></a>
+                    <a href="<?php echo $isLoggedIn ? 'bag.php' : 'login.php'; ?>"><i
+                            class="fa-solid fa-bag-shopping"></i></a>
                     <p>Bag</p>
                 </li>
             </ul>
         </aside>
     </section>
+
+    <div class="hamburger-btn" id="hamburger-btn">
+        <i class="fa-solid fa-bars"></i>
+    </div>
 </nav>

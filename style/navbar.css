@@ -31,6 +31,8 @@
     margin-left: 14px;
 }
 
+
+
 .navigation {
     display: flex;
     align-items: center;
@@ -365,8 +367,8 @@
 
 .profile-container {
     position: relative;
-
     cursor: pointer;
+    /* z-index: 10000;? */
 }
 
 .profile-dropdown {
@@ -577,4 +579,166 @@
     transform: translate(-50%, -20px);
 
     opacity: 0;
+}
+
+
+/* =========================================================
+   STANDARD HAMBURGER BUTTON (3 Animated Lines)
+========================================================= */
+.hamburger-btn {
+    display: none;
+    /* Hidden on desktop */
+    flex-direction: column;
+    justify-content: space-between;
+    width: 26px;
+    height: 18px;
+    /* background: transparent; */
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001;
+}
+
+.hamburger-btn .bar {
+    width: 100%;
+    height: 3px;
+    background-color: var(--color-text-primary, #282c3f);
+    border-radius: 2px;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.2s ease-in-out;
+}
+
+/* Animate 3 bars to 'X' when JS adds .is-active to the button */
+.hamburger-btn.is-active .bar:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+}
+
+.hamburger-btn.is-active .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-btn.is-active .bar:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+}
+
+
+/* =========================================================
+   RESPONSIVE MEDIA QUERIES
+========================================================= */
+
+/* Tablet & Mobile View (Under 1024px) */
+@media (max-width: 1023px) {
+    .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 60px;
+        padding: 0 20px;
+        position: relative;
+        background-color: var(--color-bg-white, #ffffff);
+        box-shadow: var(--shadow-navbar, 0 4px 12px rgba(0, 0, 0, 0.05));
+    }
+
+    .logo img {
+        height: 48px;
+        margin-left: 0;
+    }
+
+    /* Show 3-bars button */
+    .hamburger-btn {
+        display: flex;
+    }
+
+    /* Hide Search and Profile */
+    .search,
+    .profile {
+        display: none !important;
+    }
+
+    /* Dropdown Navigation Box */
+    .navigation {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 80px;
+        right: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        pointer-events: none;
+        transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+    }
+
+    /* Revealed when JS toggles .active class */
+    .navigation.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+
+    .nav-menu {
+        display: flex;
+        flex-direction: column;
+
+        /* background-color: var(--color-bg-white); */
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+    }
+
+    .nav-item {
+        width: 100%;
+
+    }
+
+    .nav-item>a {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        padding: 16px 24px;
+        color: var(--color-text-primary, #282c3f);
+        background-color: var(--color-brand-primary);
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-decoration: none;
+        border-bottom: none;
+        /* Disables desktop indicator border */
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Subtle click/hover highlight for mobile items */
+    .nav-item>a:hover,
+    .nav-item>a:active {
+        background-color: var(--color-bg-neutral-light, #f5f5f6);
+        color: var(--color-brand-primary, #ff3f6c);
+    }
+
+    /* Disable hover mega-menu on touch devices */
+    .mega-menu {
+        display: none !important;
+    }
+}
+
+/* Mobile View (Under 768px) */
+@media (max-width: 767px) {
+    .navbar {
+        height: 70px;
+        padding: 0 16px;
+    }
+
+    .logo img {
+        height: 38px;
+    }
+
+    .navigation {
+        top: 70px;
+        /* Positions menu right under 70px mobile navbar */
+    }
+
+    .nav-item>a {
+        padding: 14px 20px;
+        font-size: 13px;
+    }
 }

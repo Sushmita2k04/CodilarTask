@@ -10,6 +10,11 @@
     <link rel="stylesheet" href="style/navbar.css">
     <link rel="stylesheet" href="style/products.css">
     <link rel="stylesheet" href="style/footer.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 </head>
 
 <body>
@@ -41,13 +46,12 @@
             <aside class="sidebar-filters">
                 <div class="filter-header">
                     <h3>FILTERS</h3>
-                    <button class="clear-all-btn" id="clear-filters">CLEAR ALL</button>
+
                 </div>
 
                 <!-- CATEGORIES (Injected by JS) -->
                 <div class="filter-group filter-group-categories"></div>
 
-                <!-- BRANDS (Injected by JS) -->
                 <div class="filter-group filter-group-brands"></div>
 
                 <!-- PRICE -->
@@ -81,13 +85,11 @@
         </div>
     </main>
 
-
-
     <?php include 'footer.php'; ?>
 
-    <script src="products.js"></script>
-
+    <!-- JS SCRIPTS LOADED BEFORE CLOSING BODY TAG -->
     <script src="script.js"></script>
+    <script src="products.js"></script>
 
 </body>
 
