@@ -59,7 +59,7 @@
                     <label for="price-range" class="filter-title">MAX PRICE</label>
                     <input type="range" id="price-range" min="1" max="2000" value="2000" step="10">
                     <div class="price-labels">
-                        <span>$0</span> - <span id="price-value">$2000</span>
+                        <span>₹0</span> - <span id="price-value">2000₹</span>
                     </div>
                 </div>
             </aside>
