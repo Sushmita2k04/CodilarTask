@@ -18,9 +18,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         't-shirts': 'mens-shirts', 'casual-shirts': 'mens-shirts', 'formal-shirts': 'mens-shirts',
         'shirts': 'mens-shirts', 'jeans': 'mens-shirts', 'casual-shoes': 'mens-shoes',
         'sports-shoes': 'mens-shoes', 'boots': 'mens-shoes', 'watches': 'mens-watches',
-        'dresses': 'womens-dresses', 'tops': 'tops', 'heels': 'womens-shoes',
+        'heels': 'womens-shoes',
         'sandals': 'womens-shoes', 'flats': 'womens-shoes', 'handbags': 'womens-bags',
-        'lipstick': 'beauty', 'foundation': 'beauty', 'makeup': 'beauty', 'fragrances': 'fragrances'
+        'lipstick': 'beauty',
+        'tops': 'womens-dresses', 'ethnic-dresses': 'womens-dresses'
     };
 
     try {
@@ -144,7 +145,7 @@ function renderProductGrid(products, rate) {
     if (!grid) return;
 
     if (!products.length) {
-        grid.innerHTML = '<p style="padding:20px; font-weight:500;">No products match your search or selected filters.</p>';
+        grid.innerHTML = '<p style="padding:20px; font-weight:500; ">No products match your search or selected filters.</p>';
         return;
     }
 
@@ -264,7 +265,7 @@ function initEvents(allProducts, selectedGender, rate) {
         const maxProductPriceINR = Math.max(...allProducts.map(p => Math.round(p.price * rate)));
         const roundedMax = Math.ceil(maxProductPriceINR / 1000) * 1000;
 
-        Object.assign(priceRange, { min: 0, max: roundedMax, step: 500, value: roundedMax });
+        Object.assign(priceRange, { min: 1, max: roundedMax, step: 500, value: roundedMax });
         priceValue.textContent = `₹${roundedMax.toLocaleString('en-IN')}`;
     }
 
@@ -297,6 +298,7 @@ function initEvents(allProducts, selectedGender, rate) {
         document.getElementById('product-count')?.replaceChildren(`- ${filtered.length} items`);
         renderProductGrid(filtered, rate);
     }
+    //checks if something is checked or/not is checked then updates through bubbling to the dom and updating 
 
     document.addEventListener('change', (e) => {
         if (e.target.classList.contains('category-checkbox') || e.target.classList.contains('brand-checkbox')) {
@@ -309,6 +311,7 @@ function initEvents(allProducts, selectedGender, rate) {
             const maxINR = Number(e.target.value);
             priceValue.textContent = `₹${maxINR.toLocaleString('en-IN')}`;
             applyAllFilters();
+            //toLocaleString('en-IN) method is being use to format the number into indian price standard
         });
     }
 

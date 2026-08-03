@@ -46,6 +46,10 @@ document.addEventListener("DOMContentLoaded", () => {
             const products = data.products;
 
             const categories = [...new Set(products.map(item => item.category))];
+            // categories.forEach(cat => {
+            //     console.log(cat);
+
+            // })
 
             categoryContainer.innerHTML = categories.map(currentCategory => {
                 const product = products.find(item => item.category === currentCategory);
@@ -147,7 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // -------------------------------------------------------------
-    // 5. Real-Time Search Handler (Moved inside DOMContentLoaded)
+    // 5. Real-Time Search Handler 
     // -------------------------------------------------------------
     const searchInput = document.getElementById('searchInput');
     const resultsContainer = document.getElementById('resultsContainer');

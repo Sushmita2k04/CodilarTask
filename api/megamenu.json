@@ -309,8 +309,8 @@
           "section_name": "Western Wear",
           "items": [
             {
-              "name": "Dresses",
-              "slug": "dresses"
+              "name": "womens-dresses",
+              "slug": "womens-dresses"
             },
             {
               "name": "Tops",
@@ -428,7 +428,7 @@
           "section_name": "Beauty & Personal Care",
           "items": [
             {
-              "name": "Makeup",
+              "name": "beauty",
               "slug": "makeup"
             },
             {
@@ -751,8 +751,8 @@
               "slug": "clocks"
             },
             {
-              "name": "Vases",
-              "slug": "vases"
+              "name": "groceries",
+              "slug": "groceries"
             },
             {
               "name": "Showpieces",
@@ -788,12 +788,12 @@
               "slug": "bakeware"
             },
             {
-              "name": "Kitchen Storage",
-              "slug": "kitchen-storage"
+              "name": "kitchen-accessories",
+              "slug": "kitchen-accessories"
             },
             {
-              "name": "Water Bottles",
-              "slug": "water-bottles"
+              "name": "home - decoration",
+              "slug": "home - decoration"
             }
           ]
         },
