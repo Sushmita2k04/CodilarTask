@@ -24,13 +24,22 @@ $userEmail = $_SESSION['user_email'] ?? '';
         </ul>
 
     </section>
+    <div class="search-wrapper">
+        <form action="products.php" method="GET" class="search">
+            <article>
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" name="search" id="searchInput" placeholder="Search for products, brands and more"
+                    value="<?php echo isset($_GET['search']) ? htmlspecialchars($_GET['search']) : ''; ?>"
+                    autocomplete="off">
+            </article>
+        </form>
 
-    <section class="search">
-        <article>
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="search" placeholder="Search for products, brands and more">
-        </article>
-    </section>
+        <!-- ADD THIS: Dropdown suggestions container -->
+        <div class="search-suggestion" id="resultsContainer"></div>
+    </div>
+
+    <!-- Container where search results will render -->
+    <div id="resultsContainer"></div>
 
     <section class="profile">
         <aside>

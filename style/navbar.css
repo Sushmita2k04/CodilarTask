@@ -259,60 +259,119 @@
     color: #000000;
 }
 
-.search {
+/* 1. Parent Wrapper MUST have position: relative */
+.search-wrapper {
+    position: relative;
+    /* CRITICAL FIX: Anchors the absolute dropdown */
     flex-grow: 1;
-
     max-width: 35%;
-
     margin: 0 30px;
 }
 
+/* 2. Search Box Inputs & Form */
 .search article {
     display: flex;
     align-items: center;
-
     padding: 10px 16px;
-
-    background-color: var(--color-bg-neutral-light);
-
+    background-color: var(--color-bg-neutral-light, #f5f5f5);
     border: 1px solid transparent;
-
     border-radius: 4px;
+    transition: all 0.2s ease;
 }
 
 .search article:focus-within {
-    background-color: var(--color-bg-white);
-
-    border-color: var(--color-border-main);
+    background-color: var(--color-bg-white, #ffffff);
+    border-color: var(--color-border-main, #d0d0d0);
+    border-bottom-left-radius: 0;
+    /* Optional: Flush connection with dropdown */
+    border-bottom-right-radius: 0;
 }
 
 .search i {
     margin-right: 12px;
-
-    color: var(--color-text-muted);
-
+    color: var(--color-text-muted, #888888);
     font-size: 14px;
 }
 
 .search input {
     width: 100%;
-
     border: none;
     outline: none;
-
     background: transparent;
-
-    color: var(--color-text-primary);
-
+    color: var(--color-text-primary, #222222);
     font-size: 14px;
 }
 
 .search input::placeholder {
-    color: var(--color-text-muted);
-
+    color: var(--color-text-muted, #888888);
     font-size: 14px;
 }
 
+/* 3. Suggestions Dropdown Positioned Directly Below Search Box */
+.search-suggestion {
+    position: absolute;
+    top: 100%;
+    /* Hangs directly under search input */
+    left: 0;
+    right: 0;
+    background-color: #ffffff;
+    border: 1px solid var(--color-border-main, #e0e0e0);
+    border-top: none;
+    /* Seamless connection with input */
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+    max-height: 320px;
+    /* Scrollable dropdown */
+    overflow-y: auto;
+    z-index: 1000;
+    /* Sits above content cards */
+    margin-top: 0;
+    /* Keeps flush with input box */
+}
+
+/* Hide container when no items exist */
+.search-suggestion:empty {
+    display: none;
+}
+
+/* 4. Individual Suggestion Item Link Styling */
+.search-suggestion .suggestion-item {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.search-suggestion .product-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #f2f2f2;
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+}
+
+.search-suggestion .suggestion-item:last-child .product-card {
+    border-bottom: none;
+}
+
+.search-suggestion .product-card:hover {
+    background-color: #f8f9fa;
+}
+
+/* Typography */
+.search-suggestion .suggestion-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: #222222;
+}
+
+.search-suggestion .suggestion-meta {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: #666666;
+}
 
 /* =========================================================
    PROFILE

@@ -232,6 +232,61 @@
     object-fit: cover;
 }
 
+/* Ensure the image container works with absolute positioning */
+
+/* Hide overlay initially */
+.hover-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Smooth animation */
+    opacity: 0;
+    transform: translateY(100%);
+    transition: all 0.3s ease-in-out;
+}
+
+/* Reveal overlay when hovering over product card */
+.product-card:hover .hover-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hide rating badge slightly on hover if it overlaps */
+.product-card:hover .rating-badge {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+/* Wishlist Button Styling */
+.wishlist-btn {
+    width: 100%;
+    padding: 8px 12px;
+    background-color: #ffffff;
+    border: 1px solid #d4d5d9;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 13px;
+    color: #282c3f;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.wishlist-btn:hover {
+    border-color: #ff3f6c;
+    color: #ff3f6c;
+}
+
 /* Badges: AD / NEW */
 .tag-badge {
     position: absolute;
