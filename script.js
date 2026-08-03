@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // Waits until the HTML page is completely loaded
-
+    // -------------------------------------------------------------
+    // 1. Mobile Hamburger Menu Toggle
+    // -------------------------------------------------------------
     const hamburgerBtn = document.getElementById('hamburger-btn');
     const navigation = document.querySelector('.navigation');
 
@@ -10,40 +11,43 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Swiper Carousel Initialization
-    const swiper = new Swiper('.mySwiper', {
-        loop: true,
-        autoplay: {
-            delay: 3000,
-            disableOnInteraction: false,
-        },
-        pagination: {
-            el: '.swiper-pagination',
-            clickable: true,
-        },
-        navigation: {
-            nextEl: '.swiper-button-next',
-            prevEl: '.swiper-button-prev',
-        },
-    });
+    // -------------------------------------------------------------
+    // 2. Swiper Carousel Initialization
+    // -------------------------------------------------------------
+    if (typeof Swiper !== 'undefined' && document.querySelector('.mySwiper')) {
+        const swiper = new Swiper('.mySwiper', {
+            loop: true,
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+        });
+    }
 
+    // -------------------------------------------------------------
+    // 3. Category Grid Loader
+    // -------------------------------------------------------------
     const categoryContainer = document.getElementById("categoryContainer");
 
     async function fetchCategories() {
         if (!categoryContainer) return;
 
         try {
-            // 1. Fetch products from DummyJSON API
             const response = await fetch("https://dummyjson.com/products?limit=0");
             const data = await response.json();
-            const products = data.products; // Access array inside response
+            const products = data.products;
 
-            // 2. Extract unique categories using Set
             const categories = [...new Set(products.map(item => item.category))];
 
-            // 3. Render unique category cards
             categoryContainer.innerHTML = categories.map(currentCategory => {
-                // Find first product in this category to grab thumbnail image
                 const product = products.find(item => item.category === currentCategory);
 
                 return `
@@ -51,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         <img src="${product?.thumbnail || ''}" alt="${currentCategory}">
                         <div class="category-info">
                             <h3 style="text-transform: capitalize;">${currentCategory}</h3>
-                            <h4>UP TO ${product?.discountPercentage || 0}% OFF</h4>
+                            <h4>UP TO ${Math.round(product?.discountPercentage || 0)}% OFF</h4>
                             <p>Shop Now</p>
                         </div>
                     </div>
@@ -62,6 +66,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // -------------------------------------------------------------
+    // 4. Mega Menu Builder
+    // -------------------------------------------------------------
     async function loadMegaMenu() {
         try {
             const response = await fetch("./api/megamenu.json");
@@ -88,35 +95,29 @@ document.addEventListener("DOMContentLoaded", () => {
             const li = document.createElement("li");
             li.className = `nav-item nav-${category.slug.toLowerCase()}`;
 
-            // Top-level Nav Link
             const mainLink = document.createElement("a");
             mainLink.className = "nav-link";
             mainLink.href = `products.php?gender=${category.slug}`;
 
-            // Preserve special tags like <sup id="sup">NEW</sup> for STUDIO
             if (category.slug === "studio") {
                 mainLink.innerHTML = `${category.name} <sup id="sup">NEW</sup>`;
             } else {
                 mainLink.textContent = category.name;
             }
 
-            // Mega Menu Wrapper
             const megaMenu = document.createElement("div");
             megaMenu.className = "mega-menu";
 
-            // Render Sub-Sections (Topwear, Bottomwear, etc.)
             if (Array.isArray(category.sections)) {
                 category.sections.forEach(section => {
                     const column = document.createElement("div");
                     column.className = "mega-column";
 
-                    // Section Title / Heading
                     const heading = document.createElement("h4");
                     heading.className = "category-heading";
                     heading.textContent = section.section_name;
                     column.appendChild(heading);
 
-                    // Section Items wrapped in a list
                     if (Array.isArray(section.items)) {
                         const itemList = document.createElement("ul");
                         itemList.className = "mega-item-list";
@@ -145,7 +146,70 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Execute functions
+    // -------------------------------------------------------------
+    // 5. Real-Time Search Handler (Moved inside DOMContentLoaded)
+    // -------------------------------------------------------------
+    const searchInput = document.getElementById('searchInput');
+    const resultsContainer = document.getElementById('resultsContainer');
+    let debounceTimer;
+
+    async function searchProducts(query) {
+        if (!resultsContainer) return;
+
+        if (!query.trim()) {
+            resultsContainer.innerHTML = '';
+            return;
+        }
+
+        try {
+            const response = await fetch(`https://dummyjson.com/products?q=${encodeURIComponent(query)}`);
+            const data = await response.json();
+
+            renderResults(data.products);
+        } catch (error) {
+            console.error('Error fetching search results:', error);
+            resultsContainer.innerHTML = '<p>Failed to load products.</p>';
+        }
+    }
+
+    function renderResults(products) {
+        if (!products || products.length === 0) {
+            resultsContainer.innerHTML = '<p>No products found.</p>';
+            return;
+        }
+
+        resultsContainer.innerHTML = products
+            .map(
+                (product) => `
+        <a href="products.php?search=${encodeURIComponent(product.title)}" class="suggestion-item">
+            <div class="product-card">
+                
+                <div class="suggestion-info">
+                    <h4 class="suggestion-title">${product.title}</h4>
+                </div>
+            </div>
+        </a>
+    `
+            )
+            .join('');
+    }
+
+    function handleSearchInput(e) {
+        const query = e.target.value;
+
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+            searchProducts(query);
+        }, 300);
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener('input', handleSearchInput);
+    }
+
+    // -------------------------------------------------------------
+    // Execute Data Loading Functions
+    // -------------------------------------------------------------
     fetchCategories();
-    loadMegaMenu(); // Added execution here
+    loadMegaMenu();
 });

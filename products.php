@@ -24,20 +24,20 @@
 
     <main class="plp-container">
         <?php
+        $search = isset($_GET['search']) ? htmlspecialchars($_GET['search']) : '';
         $category = isset($_GET['category']) ? htmlspecialchars($_GET['category']) : 'Products';
+
+        $displayTitle = $search ? "Search results for \"" . $search . "\"" : ucfirst($category);
         ?>
         <!-- BREADCRUMB -->
         <nav class="breadcrumb">
             <a href="index.php">Home</a> / <span id="breadcrumb-category">
-                <?php echo ucfirst($category); ?>
+                <?php echo $displayTitle; ?>
             </span>
         </nav>
 
         <!-- HEADER -->
         <header class="page-header">
-            <h1 class="category-title" id="page-title">
-                <?php echo ucfirst($category); ?>
-            </h1>
             <span class="product-count" id="product-count">- 0 items</span>
         </header>
 
