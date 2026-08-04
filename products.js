@@ -1,58 +1,58 @@
-// Global user wishlist state loaded from PHP session
-let currentWishlist = [];
-let isUserLoggedIn = false;
+// Global user state loaded from PHP session
+let currentWishlist = [], isUserLoggedIn = false;
+const USD_TO_INR = 83;
+
+// Category mapping helper
+const CATEGORY_MAP = {
+    't-shirts': 'mens-shirts', 'casual-shirts': 'mens-shirts', 'formal-shirts': 'mens-shirts',
+    'shirts': 'mens-shirts', 'jeans': 'mens-shirts', 'casual-shoes': 'mens-shoes',
+    'sports-shoes': 'mens-shoes', 'boots': 'mens-shoes', 'watches': 'mens-watches',
+    'heels': 'womens-shoes', 'sandals': 'womens-shoes', 'flats': 'womens-shoes',
+    'handbags': 'womens-bags', 'lipstick': 'beauty', 'tops': 'womens-dresses',
+    'ethnic-dresses': 'womens-dresses'
+};
+
+// API Helper for clean fetch requests
+async function apiFetch(url, options = {}) {
+    const res = await fetch(url, { credentials: 'same-origin', ...options });
+    if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
+    return res.json();
+}
 
 document.addEventListener("DOMContentLoaded", async () => {
-    const USD_TO_INR = 83;
+    await initUserSession();//determine whether the user is logged in and load their wishlist.
 
-    // 1. Fetch user auth status & wishlist state from PHP first
-    await initUserSession();
+    if (document.getElementById('wishlist-grid')) {
+        if (!isUserLoggedIn) {
+            alert("Please log in to view your wishlist.");
+            return (window.location.href = "login.php");
+        }
+        return loadWishlistPage();
+    }
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const searchQuery = urlParams.get('search') || '';
-    const selectedGender = urlParams.get('gender') || 'all';
-    const selectedCategory = urlParams.get('category') || 'all';
-
-    // Map URL slugs to DummyJSON API categories
-    const categoryMap = {
-        't-shirts': 'mens-shirts', 'casual-shirts': 'mens-shirts', 'formal-shirts': 'mens-shirts',
-        'shirts': 'mens-shirts', 'jeans': 'mens-shirts', 'casual-shoes': 'mens-shoes',
-        'sports-shoes': 'mens-shoes', 'boots': 'mens-shoes', 'watches': 'mens-watches',
-        'heels': 'womens-shoes',
-        'sandals': 'womens-shoes', 'flats': 'womens-shoes', 'handbags': 'womens-bags',
-        'lipstick': 'beauty',
-        'tops': 'womens-dresses', 'ethnic-dresses': 'womens-dresses'
-    };
+    // Main Product Catalog Logic
+    const params = new URLSearchParams(window.location.search);//used to read query parameter
+    const searchQuery = (params.get('search') || '').trim();
+    const selectedGender = params.get('gender') || 'all';
+    const selectedCategory = params.get('category') || 'all';
+    const targetCategory = CATEGORY_MAP[selectedCategory] || selectedCategory;
 
     try {
-        let apiUrl = 'https://dummyjson.com/products?limit=100';
+        const apiUrl = searchQuery
+            ? `https://dummyjson.com/products/search?q=${encodeURIComponent(searchQuery)}`
+            : 'https://dummyjson.com/products?limit=100';
 
-        // Fetch using search endpoint if query exists, otherwise load default batch
-        if (searchQuery.trim()) {
-            apiUrl = `https://dummyjson.com/products/search?q=${encodeURIComponent(searchQuery.trim())}`;
-        }
-
-        const res = await fetch(apiUrl);
-        if (!res.ok) throw new Error('Fetch failed');
-        const data = await res.json();
+        const data = await apiFetch(apiUrl);
         const fetchedProducts = data.products || [];
 
-        // Determine active category from URL mapping
-        const targetCategory = categoryMap[selectedCategory] || selectedCategory;
+        const displayProducts = (!searchQuery && selectedCategory !== 'all')
+            ? fetchedProducts.filter(p => p.category.toLowerCase() === targetCategory.toLowerCase())
+            : fetchedProducts;//decides which product to show
 
-        // Filter products locally if category parameter was passed without a search query
-        let displayProducts = fetchedProducts;
-        if (!searchQuery && selectedCategory !== 'all') {
-            displayProducts = fetchedProducts.filter(p => p.category.toLowerCase() === targetCategory.toLowerCase());
-        }
-
-        // Render Initial UI & Header Text
-        updateHeaders(searchQuery, selectedGender, selectedCategory, displayProducts.length);
-        buildSidebarFilters(fetchedProducts, targetCategory);
-        renderProductGrid(displayProducts, USD_TO_INR);
-
-        // Initialize State-Driven Events & Interactive Filters
-        initEvents(fetchedProducts, selectedGender, USD_TO_INR);
+        updateHeaders(searchQuery, selectedGender, selectedCategory, displayProducts.length);//for header update
+        buildSidebarFilters(fetchedProducts, targetCategory);//for sidebar filters
+        renderProductGrid(displayProducts);//for rendering
+        initEvents(fetchedProducts);//called when i click on any checkbox(category/brand/price/sort dropdown)
 
     } catch (err) {
         console.error('Error loading products:', err);
@@ -61,118 +61,132 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 });
 
-// Update Titles & Breadcrumbs
-function updateHeaders(searchQuery, gender, category, count) {
-    const format = str => (str && str !== 'all') ? str.charAt(0).toUpperCase() + str.slice(1) : 'All';
-
-    const pageTitle = searchQuery
-        ? `Search results for "${searchQuery}"`
-        : `${format(category)} Items`;
-
-    const breadcrumbText = searchQuery
-        ? `SEARCH / "${searchQuery}"`
-        : `${gender.toUpperCase()} / ${format(category)}`;
-
-    document.getElementById('breadcrumb-category')?.replaceChildren(breadcrumbText);
-    document.getElementById('page-title')?.replaceChildren(pageTitle);
-    document.getElementById('product-count')?.replaceChildren(`- ${count} items`);
-}
-
-// Build Sidebar Filters Dynamically
-function buildSidebarFilters(products, activeCategories = []) {
-    const activeArray = Array.isArray(activeCategories)
-        ? activeCategories.map(c => String(c).toLowerCase())
-        : [String(activeCategories).toLowerCase()];
-
-    // Render Categories
-    const catContainer = document.querySelector('.filter-group-categories');
-    if (catContainer) {
-        const categories = [...new Set(products.map(p => p.category))];
-
-        catContainer.innerHTML = `
-            <h4 class="filter-title">CATEGORIES</h4>
-            ${categories.map(cat => {
-            const count = products.filter(p => p.category === cat).length;
-            const checked = activeArray.includes(cat.toLowerCase()) ? 'checked' : '';
-            return `
-                    <label class="checkbox-label">
-                        <input type="checkbox" value="${cat}" ${checked} class="category-checkbox">
-                        <span>${cat.charAt(0).toUpperCase() + cat.slice(1)}</span>
-                        <span class="count">(${count})</span>
-                    </label>`;
-        }).join('')}
-        `;
-    }
-
-    // Render Brands
-    const brandContainer = document.querySelector('.filter-group-brands');
-    if (brandContainer) {
-        const brands = [...new Set(products.map(p => p.brand).filter(Boolean))].slice(0, 8);
-        brandContainer.innerHTML = `
-            <div class="filter-title-row">
-                <h4>BRAND</h4>
-                <i class="fa-solid fa-magnifying-glass search-icon"></i>
-            </div>
-            ${brands.map(b => `
-                <label class="checkbox-label">
-                    <input type="checkbox" value="${b}" class="brand-checkbox">
-                    <span>${b}</span>
-                    <span class="count">(${products.filter(p => p.brand === b).length})</span>
-                </label>`).join('')}
-        `;
-    }
-}
-
-// Fetch current user wishlist on page init
+// Fetch user session state
 async function initUserSession() {
     try {
-        const res = await fetch('api/wishlist.php', {
-            method: 'GET',
-            credentials: 'same-origin'
-        });
-        const data = await res.json();
-
-        isUserLoggedIn = data.isLoggedIn;
-        currentWishlist = data.wishlist || [];
+        const data = await apiFetch('api/wishlist.php');
+        isUserLoggedIn = data.isLoggedIn;//user logged in or not
+        currentWishlist = (data.wishlist || []).map(String);
     } catch (err) {
         console.error('Failed to load user wishlist state:', err);
     }
 }
 
-// Render Product Grid
-function renderProductGrid(products, rate) {
-    const grid = document.getElementById('product-grid');
+// Load wishlist page via concurrent fetching
+async function loadWishlistPage() {
+    if (!currentWishlist.length) return renderWishlistGrid([]);
+
+    try {
+        const products = await Promise.all(
+            currentWishlist.map(id => apiFetch(`https://dummyjson.com/products/${id}`))
+        );
+
+        const formatted = products.map(p => ({
+            id: String(p.id),
+            title: p.title,
+            brand: p.brand || p.title,
+            thumbnail: p.thumbnail,
+            stock: p.stock,
+            price: Math.round(p.price * USD_TO_INR),
+            original_price: Math.round((p.price / (1 - p.discountPercentage / 100)) * USD_TO_INR),
+            discount: Math.round(p.discountPercentage)
+        }));
+
+        renderWishlistGrid(formatted);
+    } catch (err) {
+        console.error('Failed to load wishlist product details:', err);
+    }
+}
+
+// Render Wishlist Grid
+function renderWishlistGrid(products) {
+    const grid = document.getElementById('wishlist-grid');
     if (!grid) return;
 
+    document.getElementById('item-count')?.replaceChildren(`${products.length} items`);
+
     if (!products.length) {
-        grid.innerHTML = '<p style="padding:20px; font-weight:500; ">No products match your search or selected filters.</p>';
+        grid.innerHTML = '<p style="padding:20px; font-weight:500;">Your wishlist is currently empty.</p>';
         return;
     }
 
     grid.innerHTML = products.map(p => {
-        const priceINR = Math.round(p.price * rate);
-        const origPriceINR = Math.round((p.price / (1 - p.discountPercentage / 100)) * rate);
+        const isOutOfStock = p.stock <= 0;
+        return `
+            <div class="product-card ${isOutOfStock ? 'out-of-stock' : ''}">
+                <button class="close-btn" onclick="removeItem('${p.id}')"><i class="fa-solid fa-xmark"></i></button>
+                <div class="img-container"><img src="${p.thumbnail}" alt="${p.title}"></div>
+                <div class="details-box">
+                    <div class="brand-name">${p.brand}</div>
+                    ${isOutOfStock ? '<div class="stock-tag">OUT OF STOCK</div>' : ''}
+                    <div class="price-box">
+                        Rs. ${p.price.toLocaleString('en-IN')}
+                        ${p.original_price ? `<span class="original">Rs. ${p.original_price.toLocaleString('en-IN')}</span>` : ''}
+                        ${p.discount ? `<span class="discount">(${p.discount}% OFF)</span>` : ''}
+                    </div>
+                </div>
+                <button class="action-btn">${isOutOfStock ? 'SHOW SIMILAR' : 'MOVE TO BAG'}</button>
+            </div>`;
+    }).join('');
+}
 
-        let badge = '';
-        if (p.stock < 10) badge = '<span class="tag-badge new">LOW STOCK</span>';
-        else if (p.rating > 4.5) badge = '<span class="tag-badge">TOP RATED</span>';
+// Remove item from Wishlist (Wishlist Page) based on product id
+async function removeItem(productId) {
+    if (!isUserLoggedIn) return;
+    await syncWishlist(productId, () => loadWishlistPage());
+}
 
+// Core API Sync logic for Wishlist operations
+async function syncWishlist(productId, onSuccess, onError) {
+    try {
+        const data = await apiFetch('api/wishlist.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ productId: String(productId) })
+        });
+
+        if (data.success) {
+            currentWishlist = (data.wishlist || []).map(String);
+            if (onSuccess) onSuccess(data);
+        } else {
+            throw new Error(data.message || 'Unauthorized');
+        }
+    } catch (error) {
+        console.error('Wishlist operation failed:', error);
+        if (onError) onError(error);
+        else alert('Action failed. Please make sure you are logged in.');
+    }
+}
+
+// Render Main Shop Product Grid Image ( image,brand,title,price, discount,wishlist)
+function renderProductGrid(products) {
+    const grid = document.getElementById('product-grid');
+    if (!grid) return;
+
+    if (!products.length) {
+        grid.innerHTML = '<p style="padding:20px; font-weight:500;">No products match your search or selected filters.</p>';
+        return;
+    }
+
+    grid.innerHTML = products.map(p => {
+        const priceINR = Math.round(p.price * USD_TO_INR);
+        const origPriceINR = Math.round((p.price / (1 - p.discountPercentage / 100)) * USD_TO_INR);
         const isWishlisted = currentWishlist.includes(String(p.id));
-        const heartClass = isWishlisted ? 'fa-solid fa-heart active' : 'fa-regular fa-heart';
-        const buttonText = isWishlisted ? 'WISHLISTED' : 'WISHLIST';
+
+        let badge = p.stock < 10 ? '<span class="tag-badge new">LOW STOCK</span>'
+            : p.rating > 4.5 ? '<span class="tag-badge">TOP RATED</span>' : '';
 
         return `
             <div class="product-card" id="product-${p.id}">
                 <div class="image-container">
                     <img src="${p.thumbnail}" alt="${p.title}">
                     ${badge}
-                    
                     <div class="hover-overlay">
                         <button class="wishlist-btn ${isWishlisted ? 'active' : ''}" onclick="toggleWishlist('${p.id}', this)">
-                            <i class="${heartClass}"></i> <span class="btn-text">${buttonText}</span>
+                            <i class="${isWishlisted ? 'fa-solid fa-heart active' : 'fa-regular fa-heart'}"></i>
+                            <span class="btn-text">${isWishlisted ? 'WISHLISTED' : 'WISHLIST'}</span>
                         </button>
                     </div>
-
                     <div class="rating-badge">
                         <span>${p.rating ? p.rating.toFixed(1) : '4.0'}</span>
                         <i class="fa-solid fa-star"></i>
@@ -180,7 +194,6 @@ function renderProductGrid(products, rate) {
                         <span>${p.reviews ? p.reviews.length * 12 : 15}</span>
                     </div>
                 </div>
-
                 <div class="product-details">
                     <h3 class="brand-name">${p.brand || 'Generic'}</h3>
                     <p class="product-title">${p.title}</p>
@@ -194,130 +207,130 @@ function renderProductGrid(products, rate) {
     }).join('');
 }
 
-// Toggle Wishlist Handler
+// Toggle Wishlist Handler (Catalog Page)
 async function toggleWishlist(productId, btnElement) {
     if (!isUserLoggedIn) {
         alert('Please log in to add items to your wishlist.');
-        window.location.href = 'login.php';
-        return;
+        return (window.location.href = 'login.php');
     }
 
     const icon = btnElement.querySelector('i');
     const label = btnElement.querySelector('.btn-text');
-    const isCurrentlyWishlisted = icon.classList.contains('fa-solid');
+    const wasWishlisted = icon.classList.contains('fa-solid');
 
-    // Optimistic UI Update
-    if (isCurrentlyWishlisted) {
-        icon.className = 'fa-regular fa-heart';
-        btnElement.classList.remove('active');
-        if (label) label.textContent = 'WISHLIST';
-    } else {
-        icon.className = 'fa-solid fa-heart active';
-        btnElement.classList.add('active');
-        if (label) label.textContent = 'WISHLISTED';
+    // Optimistic UI state flip
+    const updateUI = (active) => {
+        icon.className = active ? 'fa-solid fa-heart active' : 'fa-regular fa-heart';
+        btnElement.classList.toggle('active', active);
+        if (label) label.textContent = active ? 'WISHLISTED' : 'WISHLIST';
+    };
+
+    updateUI(!wasWishlisted); // Flip UI instantly
+
+    await syncWishlist(
+        productId,
+        null,
+        () => updateUI(wasWishlisted) // Revert UI if server sync fails
+    );
+}
+
+// Update Titles & Breadcrumbs
+function updateHeaders(searchQuery, gender, category, count) {
+    const capitalize = str => (str && str !== 'all') ? str.charAt(0).toUpperCase() + str.slice(1) : 'All';
+
+    const pageTitle = searchQuery ? `Search results for "${searchQuery}"` : `${capitalize(category)} Items`;
+    const breadcrumbText = searchQuery ? `SEARCH / "${searchQuery}"` : `${gender.toUpperCase()} / ${capitalize(category)}`;
+
+    document.getElementById('breadcrumb-category')?.replaceChildren(breadcrumbText);
+    document.getElementById('page-title')?.replaceChildren(pageTitle);
+    document.getElementById('product-count')?.replaceChildren(`- ${count} items`);
+}
+
+// Build Sidebar Filters
+function buildSidebarFilters(products, activeCategories = []) {
+    const activeSet = new Set(
+        (Array.isArray(activeCategories) ? activeCategories : [activeCategories]).map(c => String(c).toLowerCase())
+    );
+
+    const catContainer = document.querySelector('.filter-group-categories');
+    if (catContainer) {
+        const categories = [...new Set(products.map(p => p.category))];
+        catContainer.innerHTML = `<h4 class="filter-title">CATEGORIES</h4>` +
+            categories.map(cat => {
+                const count = products.filter(p => p.category === cat).length;
+                const checked = activeSet.has(cat.toLowerCase()) ? 'checked' : '';
+                return `
+                    <label class="checkbox-label">
+                        <input type="checkbox" value="${cat}" ${checked} class="category-checkbox">
+                        <span>${cat.charAt(0).toUpperCase() + cat.slice(1)}</span>
+                        <span class="count">(${count})</span>
+                    </label>`;
+            }).join('');
     }
 
-    try {
-        const response = await fetch('api/wishlist.php', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            credentials: 'same-origin',
-            body: JSON.stringify({ productId: productId })
-        });
-
-        const data = await response.json();
-
-        if (!data.success && (data.redirect || data.message === 'Unauthorized')) {
-            alert('Please log in to add items to your wishlist.');
-            window.location.href = 'login.php';
-            return;
-        }
-
-        if (data.success) {
-            currentWishlist = data.wishlist;
-        } else {
-            throw new Error(data.message || 'Wishlist update failed');
-        }
-
-    } catch (error) {
-        console.error('Wishlist sync failed:', error);
-        // Revert UI on failure
-        if (isCurrentlyWishlisted) {
-            icon.className = 'fa-solid fa-heart active';
-            btnElement.classList.add('active');
-            if (label) label.textContent = 'WISHLISTED';
-        } else {
-            icon.className = 'fa-regular fa-heart';
-            btnElement.classList.remove('active');
-            if (label) label.textContent = 'WISHLIST';
-        }
+    const brandContainer = document.querySelector('.filter-group-brands');
+    if (brandContainer) {
+        const brands = [...new Set(products.map(p => p.brand).filter(Boolean))].slice(0, 8);
+        brandContainer.innerHTML = `
+            <div class="filter-title-row">
+                <h4>BRAND</h4>
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            </div>` +
+            brands.map(b => `
+                <label class="checkbox-label">
+                    <input type="checkbox" value="${b}" class="brand-checkbox">
+                    <span>${b}</span>
+                    <span class="count">(${products.filter(p => p.brand === b).length})</span>
+                </label>`).join('');
     }
 }
 
-// Event Listeners & State Master Controller
-function initEvents(allProducts, selectedGender, rate) {
+// Event Listeners & Interactive Filters
+function initEvents(allProducts) {
     const priceRange = document.getElementById('price-range');
     const priceValue = document.getElementById('price-value');
     const sortSelect = document.getElementById('sort-select');
 
     if (priceRange && priceValue) {
-        // Calculate max INR price dynamically based on actual fetched dataset
-        const maxProductPriceINR = Math.max(...allProducts.map(p => Math.round(p.price * rate)));
-        const roundedMax = Math.ceil(maxProductPriceINR / 1000) * 1000;
-
-        Object.assign(priceRange, { min: 1, max: roundedMax, step: 500, value: roundedMax });
-        priceValue.textContent = `₹${roundedMax.toLocaleString('en-IN')}`;
+        const maxINR = Math.ceil(Math.max(...allProducts.map(p => p.price * USD_TO_INR)) / 1000) * 1000;
+        Object.assign(priceRange, { min: 1, max: maxINR, step: 500, value: maxINR });
+        priceValue.textContent = `₹${maxINR.toLocaleString('en-IN')}`;
     }
 
     function applyAllFilters() {
-        const checkedCategories = Array.from(
-            document.querySelectorAll('.category-checkbox:checked')
-        ).map(cb => cb.value.toLowerCase());
-
-        const checkedBrands = Array.from(
-            document.querySelectorAll('.brand-checkbox:checked')
-        ).map(cb => cb.value.toLowerCase());
-
+        const checkedCats = Array.from(document.querySelectorAll('.category-checkbox:checked'), cb => cb.value.toLowerCase());
+        const checkedBrands = Array.from(document.querySelectorAll('.brand-checkbox:checked'), cb => cb.value.toLowerCase());
         const maxPrice = priceRange ? Number(priceRange.value) : Infinity;
 
         let filtered = allProducts.filter(p => {
-            const matchesCat = checkedCategories.length === 0 || checkedCategories.includes(p.category.toLowerCase());
-            const matchesBrand = checkedBrands.length === 0 || (p.brand && checkedBrands.includes(p.brand.toLowerCase()));
-            const matchesPrice = (p.price * rate) <= maxPrice;
-
+            const matchesCat = !checkedCats.length || checkedCats.includes(p.category.toLowerCase());
+            const matchesBrand = !checkedBrands.length || (p.brand && checkedBrands.includes(p.brand.toLowerCase()));
+            const matchesPrice = (p.price * USD_TO_INR) <= maxPrice;
             return matchesCat && matchesBrand && matchesPrice;
         });
 
-        if (sortSelect) {
-            const sortKey = sortSelect.value;
-            if (sortKey === 'low') filtered.sort((a, b) => a.price - b.price);
-            if (sortKey === 'high') filtered.sort((a, b) => b.price - a.price);
-            if (sortKey === 'rating') filtered.sort((a, b) => b.rating - a.rating);
+        if (sortSelect?.value) {
+            const sortMap = {
+                low: (a, b) => a.price - b.price,
+                high: (a, b) => b.price - a.price,
+                rating: (a, b) => b.rating - a.rating
+            };
+            if (sortMap[sortSelect.value]) filtered.sort(sortMap[sortSelect.value]);
         }
 
         document.getElementById('product-count')?.replaceChildren(`- ${filtered.length} items`);
-        renderProductGrid(filtered, rate);
+        renderProductGrid(filtered);
     }
-    //checks if something is checked or/not is checked then updates through bubbling to the dom and updating 
 
+    // Unified Event Listeners
     document.addEventListener('change', (e) => {
-        if (e.target.classList.contains('category-checkbox') || e.target.classList.contains('brand-checkbox')) {
+        if (e.target.matches('.category-checkbox, .brand-checkbox, #sort-select')) {
             applyAllFilters();
         }
     });
 
-    if (priceRange && priceValue) {
-        priceRange.addEventListener('input', (e) => {
-            const maxINR = Number(e.target.value);
-            priceValue.textContent = `₹${maxINR.toLocaleString('en-IN')}`;
-            applyAllFilters();
-            //toLocaleString('en-IN) method is being use to format the number into indian price standard
-        });
-    }
-
-    if (sortSelect) {
-        sortSelect.addEventListener('change', () => {
-            applyAllFilters();
-        });
-    }
+    priceRange?.addEventListener('input', (e) => {
+        priceValue.textContent = `₹${Number(e.target.value).toLocaleString('en-IN')}`;
+        applyAllFilters();
+    });
 }

@@ -1,7 +1,3 @@
-/* =========================================================
-   NAVBAR
-========================================================= */
-
 .navbar {
     display: flex;
     align-items: center;
@@ -16,98 +12,58 @@
     z-index: 1000;
 }
 
-
-/* =========================================================
-   LOGO
-========================================================= */
-
-
 .logo img {
     display: block;
-
     width: auto;
     height: 58px;
-
     margin-left: 14px;
 }
-
-
 
 .navigation {
     display: flex;
     align-items: center;
-
     height: 100%;
-
     position: static;
 }
 
 .nav-menu {
     display: flex;
     align-items: center;
-
     height: 100%;
-
     margin: 0;
     padding: 0;
-
-    gap: 10px;
-
     list-style: none;
 }
-
-
 
 .nav-item {
     display: flex;
     align-items: center;
-
     height: 100%;
-
-    /*
-     * Important:
-     * static allows the mega menu to position
-     * relative to the navbar
-     */
     position: static;
 }
-
-
 
 .nav-item>a {
     display: flex;
     align-items: center;
-
     height: 100%;
-
     padding: 0 16px;
-
     color: var(--color-text-primary);
-
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.3px;
-
     text-decoration: none;
-
     border-bottom: 4px solid transparent;
-
     transition:
         border-color 0.15s ease-in-out,
         color 0.15s ease-in-out;
 }
 
-
-
 #sup {
     margin-bottom: 10px;
     padding: 4px;
-
     color: var(--color-brand-primary);
-
     font-size: 10px;
 }
-
 
 .nav-men .category-heading {
     color: var(--color-category-men);
@@ -137,8 +93,6 @@
     color: var(--color-category-studio);
 }
 
-
-
 .nav-men:hover>a {
     border-bottom-color: var(--color-category-men);
 }
@@ -167,7 +121,6 @@
     border-bottom-color: var(--color-category-studio);
 }
 
-
 .nav-link {
     text-decoration: none;
     color: #282c3f;
@@ -177,17 +130,12 @@
     text-transform: uppercase;
 }
 
-
-/* 3. Mega Menu Container */
 .mega-menu {
     display: none;
     position: absolute;
     top: 100%;
-    /* Placed directly below navbar */
     left: 8%;
-    /* Aligns under navigation links */
     width: 1080px;
-    /* Fixed width container for exact 5 columns */
     max-width: 90vw;
     background-color: #ffffff;
     box-shadow: 0 20px 20px 0 rgba(0, 0, 0, 0.1);
@@ -196,12 +144,10 @@
     padding: 10px 0 20px 0;
 }
 
-/* Display on Hover */
 .nav-item:hover .mega-menu {
     display: flex;
 }
 
-/* 4. Mega Columns Setup (5 Columns) */
 .mega-column {
     flex: 1;
     display: flex;
@@ -210,7 +156,6 @@
     box-sizing: border-box;
 }
 
-/* Myntra's alternating column background color effect */
 .mega-column:nth-child(even) {
     background-color: #f5f5f6;
 }
@@ -219,19 +164,15 @@
     background-color: #ffffff;
 }
 
-/* 5. Section Headings (Pinkish-Red Accent) */
 .mega-column .category-heading,
 .mega-column h4 {
     font-size: 12px;
     font-weight: 700;
-    /* Exact Myntra Pink/Red Header */
     text-transform: uppercase;
     margin: 15px 0 10px 0;
     letter-spacing: 0.3px;
 }
 
-
-/* 6. Subcategory Links List */
 .mega-item-list {
     list-style: none;
     padding: 0;
@@ -245,7 +186,6 @@
 .mega-item-list li a {
     text-decoration: none;
     color: #282c3f;
-    /* Dark Gray text */
     font-size: 12px;
     font-weight: 400;
     display: block;
@@ -253,22 +193,18 @@
     transition: font-weight 0.1s ease;
 }
 
-/* Hover Effect: Text turns bold black */
 .mega-item-list li a:hover {
     font-weight: 700;
     color: #000000;
 }
 
-/* 1. Parent Wrapper MUST have position: relative */
 .search-wrapper {
     position: relative;
-    /* CRITICAL FIX: Anchors the absolute dropdown */
     flex-grow: 1;
     max-width: 35%;
-    margin: 0 30px;
+    margin: 0 50px;
 }
 
-/* 2. Search Box Inputs & Form */
 .search article {
     display: flex;
     align-items: center;
@@ -283,7 +219,6 @@
     background-color: var(--color-bg-white, #ffffff);
     border-color: var(--color-border-main, #d0d0d0);
     border-bottom-left-radius: 0;
-    /* Optional: Flush connection with dropdown */
     border-bottom-right-radius: 0;
 }
 
@@ -307,34 +242,26 @@
     font-size: 14px;
 }
 
-/* 3. Suggestions Dropdown Positioned Directly Below Search Box */
 .search-suggestion {
     position: absolute;
     top: 100%;
-    /* Hangs directly under search input */
     left: 0;
     right: 0;
     background-color: #ffffff;
     border: 1px solid var(--color-border-main, #e0e0e0);
     border-top: none;
-    /* Seamless connection with input */
     border-radius: 0 0 8px 8px;
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
     max-height: 320px;
-    /* Scrollable dropdown */
     overflow-y: auto;
     z-index: 1000;
-    /* Sits above content cards */
     margin-top: 0;
-    /* Keeps flush with input box */
 }
 
-/* Hide container when no items exist */
 .search-suggestion:empty {
     display: none;
 }
 
-/* 4. Individual Suggestion Item Link Styling */
 .search-suggestion .suggestion-item {
     text-decoration: none;
     color: inherit;
@@ -343,7 +270,7 @@
 
 .search-suggestion .product-card {
     display: flex;
-    align-items: center;
+    align-items: start;
     gap: 12px;
     padding: 12px 16px;
     border-bottom: 1px solid #f2f2f2;
@@ -359,7 +286,6 @@
     background-color: #f8f9fa;
 }
 
-/* Typography */
 .search-suggestion .suggestion-title {
     margin: 0;
     font-size: 14px;
@@ -373,10 +299,6 @@
     color: #666666;
 }
 
-/* =========================================================
-   PROFILE
-========================================================= */
-
 .profile {
     color: var(--color-text-body) !important;
 }
@@ -384,12 +306,9 @@
 .profile aside>ul {
     display: flex;
     align-items: flex-start;
-
     gap: 25px;
-
     margin: 0;
     padding: 0;
-
     list-style: none;
 }
 
@@ -398,58 +317,38 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
     position: relative;
-
     text-align: center;
 }
 
 .profile aside>ul>li a {
     color: var(--color-text-primary);
-
     text-decoration: none;
 }
 
 .profile aside>ul>li p {
     margin-top: 4px;
-
     color: var(--color-text-primary);
-
     font-size: 12px;
     font-weight: 700;
 }
 
-
-/* =========================================================
-   PROFILE DROPDOWN
-========================================================= */
-
 .profile-container {
     position: relative;
     cursor: pointer;
-    /* z-index: 10000;? */
 }
 
 .profile-dropdown {
     display: none;
-
     position: absolute;
-
     top: 50px;
     right: -137.5px;
-
     width: 250px;
-
     padding: 15px;
-
     background-color: var(--color-bg-white);
-
     border-radius: 4px;
-
     box-shadow: var(--shadow-dropdown);
-
     z-index: 1002;
-
     text-align: left;
 }
 
@@ -457,50 +356,29 @@
     display: block;
 }
 
-
-/* =========================================================
-   DROPDOWN HEADER
-========================================================= */
-
 .dropdown-header h4 {
     margin: 0;
-
     color: var(--color-text-body);
-
     font-size: 14px;
     font-weight: 700;
 }
 
 .dropdown-header p {
     display: block;
-
     margin: 4px 0 12px;
-
     color: var(--color-text-secondary);
-
     font-size: 11px;
 }
 
-
-/* =========================================================
-   LOGIN BUTTON
-========================================================= */
-
 .login-btn {
     display: inline-block;
-
     padding: 8px 16px;
-
     color: var(--color-brand-primary);
-
     border: 1px solid var(--color-border-main);
     border-radius: 2px;
-
     font-size: 13px;
     font-weight: 700;
-
     text-decoration: none;
-
     transition:
         border-color 0.2s ease-in-out,
         color 0.2s ease-in-out;
@@ -508,34 +386,20 @@
 
 .login-btn:hover {
     color: var(--color-brand-primary-hover);
-
     border-color: var(--color-brand-primary);
 }
 
-
-/* =========================================================
-   DROPDOWN DIVIDER
-========================================================= */
-
 .profile-dropdown hr {
     margin: 12px 0;
-
     border: 0;
     border-top: 1px solid var(--color-border-main);
 }
 
-
-/* =========================================================
-   DROPDOWN LINKS
-========================================================= */
-
 .dropdown-links {
     display: flex;
     flex-direction: column;
-
     margin: 0;
     padding: 0;
-
     list-style: none;
 }
 
@@ -547,11 +411,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     color: var(--color-text-primary);
-
     font-size: 12px;
-
     text-decoration: none;
 }
 
@@ -559,39 +420,21 @@
     font-weight: 700;
 }
 
-
-/* =========================================================
-   NEW BADGE
-========================================================= */
-
 .badge-new {
     padding: 2px 4px;
-
     background-color: var(--color-brand-primary);
-
     color: var(--color-bg-white);
-
     border-radius: 2px;
-
     font-size: 9px;
     font-weight: 700;
 }
 
-
-/* =========================================================
-   LOGOUT
-========================================================= */
-
 .dropdown-logout a {
     display: block;
-
     padding: 2px 0;
-
     color: var(--color-brand-primary);
-
     font-size: 12px;
     font-weight: 700;
-
     text-decoration: none;
 }
 
@@ -599,36 +442,20 @@
     color: var(--color-brand-primary-hover);
 }
 
-
-/* =========================================================
-   FLASH MESSAGE
-========================================================= */
-
 .flash-message {
     position: fixed;
-
     top: 0;
     left: 50%;
-
     transform: translateX(-50%);
-
     padding: 12px 24px;
-
     background-color: var(--color-brand-primary);
-
     color: #ffffff;
-
     border-radius: 0 0 6px 6px;
-
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-
     font-size: 14px;
     font-weight: 600;
-
     z-index: 10000;
-
     opacity: 1;
-
     transition:
         opacity 0.5s ease,
         transform 0.5s ease;
@@ -636,7 +463,6 @@
 
 .flash-message.hide {
     transform: translate(-50%, -20px);
-
     opacity: 0;
 }
 
@@ -646,7 +472,7 @@
     justify-content: space-between;
     width: 26px;
     height: 18px;
-    /* background: transparent; */
+    left: 0;
     border: none;
     cursor: pointer;
     padding: 0;
@@ -662,7 +488,6 @@
         opacity 0.2s ease-in-out;
 }
 
-/* Animate 3 bars to 'X' when JS adds .is-active to the button */
 .hamburger-btn.is-active .bar:nth-child(1) {
     transform: translateY(7.5px) rotate(45deg);
 }
@@ -675,47 +500,44 @@
     transform: translateY(-7.5px) rotate(-45deg);
 }
 
-/* =========================================================
-   TABLET & MOBILE VIEW (Under 1024px)
-   Myntra Mobile Navigation Drawer Style
-========================================================= */
 @media (max-width: 1023px) {
     .navbar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        height: 60px;
         padding: 0 16px;
         position: relative;
         background-color: var(--color-bg-white, #ffffff);
         box-shadow: var(--shadow-navbar, 0 4px 12px rgba(0, 0, 0, 0.05));
     }
 
-    .logo img {
-        height: 42px;
-        margin-left: 0;
+    .logo {
+        display: flex;
+        align-items: center;
+        font-weight: 100;
     }
 
-    /* Show Hamburger Button */
+    .logo img {
+        height: 42px;
+    }
+
     .hamburger-btn {
         display: flex;
     }
 
-    /* Hide Search Wrapper and Desktop Profile */
     .search-wrapper,
-    .search,
-    .profile {
+    .search {
         display: none !important;
     }
 
-    /* --------------------------------------------------
-       OFF-CANVAS NAVIGATION DRAWER
-    -------------------------------------------------- */
+    .profile-para {
+        display: none;
+    }
+
     .navigation {
         position: fixed;
         top: 0;
         left: -85%;
-        /* Hidden off-screen by default */
         width: 85%;
         max-width: 320px;
         height: 100vh;
@@ -723,8 +545,6 @@
         box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2);
         z-index: 10001;
         overflow-y: auto;
-
-        /* Smooth Slide-in Effect */
         display: flex;
         flex-direction: column;
         justify-content: flex-start;
@@ -733,13 +553,11 @@
             visibility 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    /* Revealed when JS toggles .active class on .navigation */
     .navigation.active {
         left: 0;
         visibility: visible;
     }
 
-    /* Nav Menu Items Container */
     .nav-menu {
         display: flex;
         flex-direction: column;
@@ -757,7 +575,6 @@
         position: relative;
     }
 
-    /* Mobile Nav Link Styling */
     .nav-item>a {
         display: flex;
         align-items: center;
@@ -775,7 +592,6 @@
         transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* Add Myntra Right Arrow to links */
     .nav-item>a::after {
         content: "\f054";
         font-weight: 900;
@@ -783,21 +599,16 @@
         color: var(--color-text-muted, #94969f);
     }
 
-    /* Mobile Category Active / Hover Styling */
     .nav-item>a:active,
     .nav-item>a:hover {
         background-color: var(--color-bg-neutral-light, #f5f5f6);
     }
 
-    /* Hide Desktop Mega Menu */
     .mega-menu {
         display: none !important;
     }
 }
 
-/* =========================================================
-   MOBILE SMALL VIEW (Under 768px)
-========================================================= */
 @media (max-width: 767px) {
     .navbar {
         height: 60px;
