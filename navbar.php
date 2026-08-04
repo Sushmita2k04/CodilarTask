@@ -9,7 +9,11 @@ $isLoggedIn = isset($_SESSION['user_id']);
 $userEmail = $_SESSION['user_email'] ?? '';
 ?>
 <nav class="navbar">
+
     <section class="logo">
+        <div class="hamburger-btn" id="hamburger-btn">
+            <i class="fa-solid fa-bars"></i>
+        </div>
         <picture>
             <a href="index.php">
                 <figure><img src="./assets/logo.png" alt="logo"></figure>
@@ -50,12 +54,12 @@ $userEmail = $_SESSION['user_email'] ?? '';
                         <a href="profile.php">
                             <i class="fa-regular fa-user"></i>
                         </a>
-                        <p>Account</p>
+                        <p class="profile-para">Account</p>
                     <?php else: ?>
                         <a href="login.php">
                             <i class="fa-regular fa-user"></i>
                         </a>
-                        <p>Profile</p>
+                        <p class="profile-para">Profile</p>
                     <?php endif; ?>
 
                     <!-- HOVER DROPDOWN CONTAINER -->
@@ -106,19 +110,17 @@ $userEmail = $_SESSION['user_email'] ?? '';
                     <a href="<?php echo $isLoggedIn ? 'wishlist.php' : 'login.php'; ?>">
                         <i class="fa-regular fa-heart"></i>
                     </a>
-                    <p>Wishlist</p>
+                    <p class="profile-para">Wishlist</p>
                 </li>
 
                 <li>
                     <a href="<?php echo $isLoggedIn ? 'bag.php' : 'login.php'; ?>"><i
                             class="fa-solid fa-bag-shopping"></i></a>
-                    <p>Bag</p>
+                    <p class="profile-para">Bag</p>
                 </li>
             </ul>
         </aside>
     </section>
 
-    <div class="hamburger-btn" id="hamburger-btn">
-        <i class="fa-solid fa-bars"></i>
-    </div>
+
 </nav>

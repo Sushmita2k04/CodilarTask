@@ -1,0 +1,142 @@
+.wishlist-header {
+    font-size: 18px;
+    font-weight: 700;
+    padding: 0 28px;
+    max-width: 1600px;
+    min-width: 1128px;
+    margin: 40px 11.5%;
+}
+
+.wishlist-header span {
+    font-weight: 400;
+    color: #535766;
+    font-size: 16px;
+}
+
+.wishlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 25px;
+    margin: 20px 13%;
+}
+
+.product-card {
+    border: 1px solid #eaeaec;
+    position: relative;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.img-container {
+    position: relative;
+    width: 100%;
+    padding-top: 130%;
+    /* Aspect ratio */
+    overflow: hidden;
+    background: #f4f4f4;
+}
+
+.img-container img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Gray filter & opacity for Out of Stock items */
+.product-card.out-of-stock .img-container img {
+    filter: grayscale(100%);
+    opacity: 0.8;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 24px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    color: #3e4152;
+    z-index: 2;
+    font-size: 12px;
+}
+
+.close-btn:hover {
+    background: #fff;
+}
+
+.details-box {
+    padding: 12px;
+    text-align: center;
+}
+
+.brand-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #282c3f;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.stock-tag {
+    color: #f16565;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 6px 0 2px 0;
+}
+
+.price-box {
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 4px;
+    color: #282c3f;
+}
+
+.price-box .original {
+    text-decoration: line-through;
+    color: #7e818c;
+    font-weight: 400;
+    font-size: 12px;
+    margin-left: 4px;
+}
+
+.price-box .discount {
+    color: #ff905a;
+    font-weight: 400;
+    font-size: 12px;
+    margin-left: 4px;
+}
+
+.action-btn {
+    width: 100%;
+    padding: 12px 0;
+    border: none;
+    border-top: 1px solid #eaeaec;
+    background: #fff;
+    color: #ff3f6c;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.action-btn:hover {
+    background-color: #fff5f7;
+}

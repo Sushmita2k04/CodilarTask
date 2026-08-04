@@ -1,7 +1,6 @@
 :root {
     --color-brand-primary: #ff3f6c;
     --color-brand-primary-hover: #e02853;
-
     --color-category-men: #ee5f73;
     --color-category-women: #fb0172;
     --color-category-kids: #f26a10;
@@ -33,6 +32,15 @@
 
     --font-primary: 'Montserrat', sans-serif;
     --font-secondary: Arial, sans-serif;
+
+    /* Dynamic responsive variables */
+    --grid-gap: 48px 40px;
+    --card-border-width: 5px;
+    --card-padding: 5px;
+    --info-padding: 8px 2px 10px;
+    --h3-size: 18px;
+    --h4-size: 25px;
+    --p-size: 18px;
 }
 
 * {
@@ -48,12 +56,14 @@ body {
     overflow-x: hidden;
 }
 
-main {
+main,
+.swiper-slide img,
+.offer-slide img {
     width: 100%;
 }
 
-.swiper-slide img {
-    width: 100%;
+.offer-slide img {
+    height: auto;
 }
 
 .discount {
@@ -86,11 +96,6 @@ main {
     height: auto;
 }
 
-.offer-slide img {
-    width: 100%;
-    height: auto;
-}
-
 .shop-category {
     padding: 50px 3.8%;
 }
@@ -106,15 +111,15 @@ main {
 .category-grid {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 48px 40px;
+    gap: var(--grid-gap);
 }
 
 .category-card {
     width: 100%;
     min-width: 0;
     background: var(--color-bg-card);
-    border: 5px solid var(--color-border-card);
-    padding: 5px;
+    border: var(--card-border-width) solid var(--color-border-card);
+    padding: var(--card-padding);
     text-align: center;
     cursor: pointer;
     transition: transform 0.3s ease;
@@ -129,35 +134,38 @@ main {
 }
 
 .category-info {
-    padding: 8px 2px 10px;
+    padding: var(--info-padding);
+}
+
+.category-info h3,
+.category-info h4,
+.category-info p {
+    color: var(--color-text-body);
+    margin: 0;
 }
 
 .category-info h3 {
-    font-size: 18px;
-    margin: 0 0 6px;
+    font-size: var(--h3-size);
+    margin-bottom: 6px;
     font-weight: 700;
-    color: var(--color-text-body);
 }
 
 .category-info h4 {
-    font-size: 25px;
-    margin: 0 0 3px;
+    font-size: var(--h4-size);
+    margin-bottom: 3px;
     font-weight: 800;
-    color: var(--color-text-body);
 }
 
 .category-info p {
-    font-size: 18px;
-    margin: 0;
+    font-size: var(--p-size);
     font-weight: 600;
-    color: var(--color-text-body);
 }
 
 /* =========================================================
    MEDIA QUERIES
 ========================================================= */
 
-/* Desktop / Large Screens (Under 1200px) */
+/* Desktop / Large Screens */
 @media (max-width: 1199px) {
     .logo img {
         height: 52px;
@@ -183,33 +191,16 @@ main {
         padding: 15px;
     }
 
-    .category-grid {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 30px 20px;
-    }
-
-    .category-card img {
-        height: auto;
-    }
-
-    .category-info h3 {
-        font-size: 15px;
-    }
-
-    .category-info h4 {
-        font-size: 20px;
-    }
-
-    .category-info p {
-        font-size: 14px;
+    :root {
+        --grid-gap: 30px 20px;
+        --h3-size: 15px;
+        --h4-size: 20px;
+        --p-size: 14px;
     }
 }
 
-
-/* Tablet View (Under 1024px) */
+/* Tablet View */
 @media (max-width: 1023px) {
-
-
     .hero {
         margin-top: 30px;
     }
@@ -229,36 +220,6 @@ main {
         margin-bottom: 50px;
     }
 
-    .category-grid {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 20px 10px;
-    }
-
-    .category-card {
-        border-width: 3px;
-        padding: 4px;
-    }
-
-    .category-card img {
-        height: auto;
-    }
-
-    .category-info {
-        padding: 5px 1px;
-    }
-
-    .category-info h3 {
-        font-size: clamp(8px, 1.5vw, 16px);
-    }
-
-    .category-info h4 {
-        font-size: clamp(10px, 2vw, 21px);
-    }
-
-    .category-info p {
-        font-size: clamp(8px, 1.5vw, 15px);
-    }
-
     .footer-container {
         grid-template-columns: repeat(2, 1fr);
         gap: 35px 30px;
@@ -267,47 +228,22 @@ main {
     .guarantee-item p {
         font-size: 13px;
     }
+
+    :root {
+        --grid-gap: 20px 10px;
+        --card-border-width: 3px;
+        --card-padding: 4px;
+        --info-padding: 5px 1px;
+        --h3-size: clamp(8px, 1.5vw, 16px);
+        --h4-size: clamp(10px, 2vw, 21px);
+        --p-size: clamp(8px, 1.5vw, 15px);
+    }
 }
 
-
-/* Mobile View (Under 768px) */
+/* Mobile View */
 @media (max-width: 767px) {
-
-
     .category-heading {
         font-size: 12px;
-    }
-
-    .category-grid {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 12px 6px;
-    }
-
-    .category-card {
-        border-width: 2px;
-        padding: 3px;
-    }
-
-    .category-card img {
-        height: auto;
-        aspect-ratio: 1 / 1.25;
-    }
-
-    .category-info {
-        padding: 4px 1px;
-    }
-
-    .category-info h3 {
-        font-size: clamp(7px, 1.5vw, 14px);
-        margin-bottom: 3px;
-    }
-
-    .category-info h4 {
-        font-size: clamp(9px, 2vw, 18px);
-    }
-
-    .category-info p {
-        font-size: clamp(7px, 1.5vw, 13px);
     }
 
     .footer {
@@ -373,10 +309,19 @@ main {
         text-align: center;
         font-size: 12px;
     }
+
+    :root {
+        --grid-gap: 12px 6px;
+        --card-border-width: 2px;
+        --card-padding: 3px;
+        --info-padding: 4px 1px;
+        --h3-size: clamp(7px, 1.5vw, 14px);
+        --h4-size: clamp(9px, 2vw, 18px);
+        --p-size: clamp(7px, 1.5vw, 13px);
+    }
 }
 
-
-/* Small Mobile Screens (Under 480px) */
+/* Small Mobile Screens */
 @media (max-width: 480px) {
     .app-buttons {
         gap: 8px;
