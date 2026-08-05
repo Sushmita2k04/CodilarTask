@@ -124,3 +124,25 @@ $userEmail = $_SESSION['user_email'] ?? '';
 
 
 </nav>
+<!-- MIDDLE ROW: Location / Delivery Banner -->
+<div class="location-bar">
+    <div class="location-info">
+        <i class="fa-solid fa-location-dot"></i>
+        <span class="location-text">
+            <strong>Sushmita Kumari Mahato</strong> - 8, balaji street West Bengal
+        </span>
+    </div>
+    <i class="fa-solid fa-chevron-down"></i>
+</div>
+<!-- BOTTOM ROW: Full Width Rounded Search Bar -->
+<div class="search-wrapper1">
+    <form action="products.php" method="GET" class="search1">
+        <article>
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" name="search" id="searchInput" placeholder="Search for brands and products"
+                value="<?php echo isset($_GET['search']) ? htmlspecialchars($_GET['search']) : ''; ?>"
+                autocomplete="off">
+        </article>
+    </form>
+    <div class="search-suggestion" id="resultsContainer"></div>
+</div>

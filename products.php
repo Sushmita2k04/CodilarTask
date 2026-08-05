@@ -56,10 +56,15 @@
 
                 <!-- PRICE -->
                 <div class="filter-group">
-                    <label for="price-range" class="filter-title">MAX PRICE</label>
-                    <input type="range" id="price-range" min="1" max="2000" value="2000" step="10">
+                    <div class="filter-title">PRICE RANGE</div>
+
+                    <div class="range-slider-container">
+                        <input type="range" id="price-min-range" min="0" max="2000" value="0" step="10">
+                        <input type="range" id="price-max-range" min="0" max="2000" value="2000" step="10">
+                    </div>
+
                     <div class="price-labels">
-                        <span>₹0</span> - <span id="price-value">2000₹</span>
+                        <span id="price-min-value">₹0</span> - <span id="price-max-value">₹2000</span>
                     </div>
                 </div>
             </aside>
