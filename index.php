@@ -75,10 +75,35 @@ unset($_SESSION['status_message']);
 
             <div class="category-grid" id="categoryContainer"> </div>
         </section>
+
+
+
+        <?php
+        include "footer.php";
+        ?>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/bc/Myntra_Logo.png" alt="Home"
+                    class="nav-icon-img">
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-item">
+                <span class="fwd-logo">FWD</span>
+                <span>Under ₹999</span>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="mnow-logo">m<span>now</span></div>
+                <span>30min delivery</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fa-regular fa-user nav-icon"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
     </main>
-    <?php
-    include "footer.php";
-    ?>
+
 
     <script src="script.js"></script>
 </body>

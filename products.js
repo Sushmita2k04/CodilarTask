@@ -1,14 +1,26 @@
 // Global user state loaded from PHP session
-let currentWishlist = [], isUserLoggedIn = false;
+let currentWishlist = [];
+let isUserLoggedIn = false;
 const USD_TO_INR = 83;
 
-// Category mapping helper
+// Category Mapping Helper
 const CATEGORY_MAP = {
-    't-shirts': 'mens-shirts', 'casual-shirts': 'mens-shirts', 'formal-shirts': 'mens-shirts',
-    'shirts': 'mens-shirts', 'jeans': 'mens-shirts', 'casual-shoes': 'mens-shoes',
-    'sports-shoes': 'mens-shoes', 'boots': 'mens-shoes', 'watches': 'mens-watches',
-    'heels': 'womens-shoes', 'sandals': 'womens-shoes', 'flats': 'womens-shoes',
-    'handbags': 'womens-bags', 'lipstick': 'beauty', 'tops': 'womens-dresses',
+    't-shirts': 'mens-shirts',
+    'casual-shirts': 'mens-shirts',
+    'formal-shirts': 'mens-shirts',
+    'shirts': 'mens-shirts',
+    'jeans': 'mens-shirts',
+    'casual-shoes': 'mens-shoes',
+    'sports-shoes': 'mens-shoes',
+    'boots': 'mens-shoes',
+    'watches': 'mens-watches',
+    'heels': 'womens-shoes',
+    'sandals': 'womens-shoes',
+    'flats': 'womens-shoes',
+    'handbags': 'womens-bags',
+    'lipstick': 'beauty',
+    'tops': 'womens-dresses',
+    'dresses': 'womens-dresses',
     'ethnic-dresses': 'womens-dresses'
 };
 
@@ -20,8 +32,9 @@ async function apiFetch(url, options = {}) {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
-    await initUserSession();//determine whether the user is logged in and load their wishlist.
+    await initUserSession();
 
+    // Router: Wishlist Page
     if (document.getElementById('wishlist-grid')) {
         if (!isUserLoggedIn) {
             alert("Please log in to view your wishlist.");
@@ -30,12 +43,12 @@ document.addEventListener("DOMContentLoaded", async () => {
         return loadWishlistPage();
     }
 
-    // Main Product Catalog Logic
-    const params = new URLSearchParams(window.location.search);//used to read query parameter
+    // Router: Main Product Catalog Page
+    const params = new URLSearchParams(window.location.search);
     const searchQuery = (params.get('search') || '').trim();
     const selectedGender = params.get('gender') || 'all';
-    const selectedCategory = params.get('category') || 'all';
-    const targetCategory = CATEGORY_MAP[selectedCategory] || selectedCategory;
+    const rawCategory = params.get('category') || 'all';
+    const targetCategory = CATEGORY_MAP[rawCategory.toLowerCase()] || rawCategory.toLowerCase();
 
     try {
         const apiUrl = searchQuery
@@ -45,19 +58,25 @@ document.addEventListener("DOMContentLoaded", async () => {
         const data = await apiFetch(apiUrl);
         const fetchedProducts = data.products || [];
 
-        const displayProducts = (!searchQuery && selectedCategory !== 'all')
-            ? fetchedProducts.filter(p => p.category.toLowerCase() === targetCategory.toLowerCase())
-            : fetchedProducts;//decides which product to show
+        // Determine base display products based on search vs URL category
+        let displayProducts = fetchedProducts;
+        if (!searchQuery && targetCategory !== 'all') {
+            displayProducts = fetchedProducts.filter(
+                p => p.category && p.category.toLowerCase() === targetCategory
+            );
+        }
 
-        updateHeaders(searchQuery, selectedGender, selectedCategory, displayProducts.length);//for header update
-        buildSidebarFilters(fetchedProducts, targetCategory);//for sidebar filters
-        renderProductGrid(displayProducts);//for rendering
-        initEvents(fetchedProducts);//called when i click on any checkbox(category/brand/price/sort dropdown)
+        updateHeaders(searchQuery, selectedGender, targetCategory, displayProducts.length);
+        buildSidebarFilters(fetchedProducts, targetCategory, searchQuery);
+        renderProductGrid(displayProducts);
+        initEvents(fetchedProducts, displayProducts);
 
     } catch (err) {
         console.error('Error loading products:', err);
         const grid = document.getElementById('product-grid');
-        if (grid) grid.innerHTML = '<p style="padding:20px; color:red;">Failed to load products. Please try again.</p>';
+        if (grid) {
+            grid.innerHTML = '<p style="padding:20px; color:red;">Failed to load products. Please try again later.</p>';
+        }
     }
 });
 
@@ -65,32 +84,44 @@ document.addEventListener("DOMContentLoaded", async () => {
 async function initUserSession() {
     try {
         const data = await apiFetch('api/wishlist.php');
-        isUserLoggedIn = data.isLoggedIn;//user logged in or not
+        isUserLoggedIn = Boolean(data.isLoggedIn);
         currentWishlist = (data.wishlist || []).map(String);
     } catch (err) {
         console.error('Failed to load user wishlist state:', err);
     }
 }
 
-// Load wishlist page via concurrent fetching
+// Load Wishlist Page products concurrently
 async function loadWishlistPage() {
     if (!currentWishlist.length) return renderWishlistGrid([]);
 
     try {
         const products = await Promise.all(
-            currentWishlist.map(id => apiFetch(`https://dummyjson.com/products/${id}`))
+            currentWishlist.map(id =>
+                apiFetch(`https://dummyjson.com/products/${id}`).catch(() => null)
+            )
         );
 
-        const formatted = products.map(p => ({
-            id: String(p.id),
-            title: p.title,
-            brand: p.brand || p.title,
-            thumbnail: p.thumbnail,
-            stock: p.stock,
-            price: Math.round(p.price * USD_TO_INR),
-            original_price: Math.round((p.price / (1 - p.discountPercentage / 100)) * USD_TO_INR),
-            discount: Math.round(p.discountPercentage)
-        }));
+        const validProducts = products.filter(Boolean);
+
+        const formatted = validProducts.map(p => {
+            const discount = Math.round(p.discountPercentage || 0);
+            const priceINR = Math.round(p.price * USD_TO_INR);
+            const origPriceINR = discount > 0
+                ? Math.round((p.price / (1 - discount / 100)) * USD_TO_INR)
+                : null;
+
+            return {
+                id: String(p.id),
+                title: p.title,
+                brand: p.brand || 'Generic',
+                thumbnail: p.thumbnail,
+                stock: p.stock || 0,
+                price: priceINR,
+                original_price: origPriceINR,
+                discount: discount
+            };
+        });
 
         renderWishlistGrid(formatted);
     } catch (err) {
@@ -103,7 +134,8 @@ function renderWishlistGrid(products) {
     const grid = document.getElementById('wishlist-grid');
     if (!grid) return;
 
-    document.getElementById('item-count')?.replaceChildren(`${products.length} items`);
+    const itemCountEl = document.getElementById('item-count');
+    if (itemCountEl) itemCountEl.textContent = `${products.length} items`;
 
     if (!products.length) {
         grid.innerHTML = '<p style="padding:20px; font-weight:500;">Your wishlist is currently empty.</p>';
@@ -114,10 +146,15 @@ function renderWishlistGrid(products) {
         const isOutOfStock = p.stock <= 0;
         return `
             <div class="product-card ${isOutOfStock ? 'out-of-stock' : ''}">
-                <button class="close-btn" onclick="removeItem('${p.id}')"><i class="fa-solid fa-xmark"></i></button>
-                <div class="img-container"><img src="${p.thumbnail}" alt="${p.title}"></div>
+                <button class="close-btn" onclick="removeItem('${p.id}')" aria-label="Remove item">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="img-container">
+                    <img src="${p.thumbnail}" alt="${p.title}">
+                </div>
                 <div class="details-box">
                     <div class="brand-name">${p.brand}</div>
+                    <div class="product-title" style="font-size: 13px; color: #555;">${p.title}</div>
                     ${isOutOfStock ? '<div class="stock-tag">OUT OF STOCK</div>' : ''}
                     <div class="price-box">
                         Rs. ${p.price.toLocaleString('en-IN')}
@@ -130,7 +167,7 @@ function renderWishlistGrid(products) {
     }).join('');
 }
 
-// Remove item from Wishlist (Wishlist Page) based on product id
+// Remove item from Wishlist Page
 async function removeItem(productId) {
     if (!isUserLoggedIn) return;
     await syncWishlist(productId, () => loadWishlistPage());
@@ -158,7 +195,7 @@ async function syncWishlist(productId, onSuccess, onError) {
     }
 }
 
-// Render Main Shop Product Grid Image ( image,brand,title,price, discount,wishlist)
+// Render Main Shop Product Grid
 function renderProductGrid(products) {
     const grid = document.getElementById('product-grid');
     if (!grid) return;
@@ -169,17 +206,22 @@ function renderProductGrid(products) {
     }
 
     grid.innerHTML = products.map(p => {
+        const discount = Math.round(p.discountPercentage || 0);
         const priceINR = Math.round(p.price * USD_TO_INR);
-        const origPriceINR = Math.round((p.price / (1 - p.discountPercentage / 100)) * USD_TO_INR);
+        const origPriceINR = discount > 0
+            ? Math.round((p.price / (1 - discount / 100)) * USD_TO_INR)
+            : null;
+
         const isWishlisted = currentWishlist.includes(String(p.id));
 
-        let badge = p.stock < 10 ? '<span class="tag-badge new">LOW STOCK</span>'
-            : p.rating > 4.5 ? '<span class="tag-badge">TOP RATED</span>' : '';
+        let badge = p.stock < 10
+            ? '<span class="tag-badge new">LOW STOCK</span>'
+            : (p.rating > 4.5 ? '<span class="tag-badge">TOP RATED</span>' : '');
 
         return `
             <div class="product-card" id="product-${p.id}">
                 <div class="image-container">
-                    <img src="${p.thumbnail}" alt="${p.title}">
+                    <img src="${p.thumbnail}" alt="${p.title}" loading="lazy">
                     ${badge}
                     <div class="hover-overlay">
                         <button class="wishlist-btn ${isWishlisted ? 'active' : ''}" onclick="toggleWishlist('${p.id}', this)">
@@ -199,15 +241,15 @@ function renderProductGrid(products) {
                     <p class="product-title">${p.title}</p>
                     <div class="price-row">
                         <span class="current-price">₹${priceINR.toLocaleString('en-IN')}</span>
-                        <span class="original-price">₹${origPriceINR.toLocaleString('en-IN')}</span>
-                        <span class="discount-percentage">(${Math.round(p.discountPercentage)}% OFF)</span>
+                        ${origPriceINR ? `<span class="original-price">₹${origPriceINR.toLocaleString('en-IN')}</span>` : ''}
+                        ${discount > 0 ? `<span class="discount-percentage">(${discount}% OFF)</span>` : ''}
                     </div>
                 </div>
             </div>`;
     }).join('');
 }
 
-// Toggle Wishlist Handler (Catalog Page)
+// Toggle Wishlist Handler
 async function toggleWishlist(productId, btnElement) {
     if (!isUserLoggedIn) {
         alert('Please log in to add items to your wishlist.');
@@ -216,23 +258,26 @@ async function toggleWishlist(productId, btnElement) {
 
     const icon = btnElement.querySelector('i');
     const label = btnElement.querySelector('.btn-text');
-    const wasWishlisted = icon.classList.contains('fa-solid');
+    const wasWishlisted = currentWishlist.includes(String(productId));
 
-    // Optimistic UI state flip
     const updateUI = (active) => {
         icon.className = active ? 'fa-solid fa-heart active' : 'fa-regular fa-heart';
         btnElement.classList.toggle('active', active);
         if (label) label.textContent = active ? 'WISHLISTED' : 'WISHLIST';
     };
 
-    updateUI(!wasWishlisted); // Flip UI instantly
+    updateUI(!wasWishlisted);
 
     await syncWishlist(
         productId,
         null,
-        () => updateUI(wasWishlisted) // Revert UI if server sync fails
+        () => updateUI(wasWishlisted)
     );
 }
+
+// Window scope binding for inline click compatibility
+window.toggleWishlist = toggleWishlist;
+window.removeItem = removeItem;
 
 // Update Titles & Breadcrumbs
 function updateHeaders(searchQuery, gender, category, count) {
@@ -241,24 +286,24 @@ function updateHeaders(searchQuery, gender, category, count) {
     const pageTitle = searchQuery ? `Search results for "${searchQuery}"` : `${capitalize(category)} Items`;
     const breadcrumbText = searchQuery ? `SEARCH / "${searchQuery}"` : `${gender.toUpperCase()} / ${capitalize(category)}`;
 
-    document.getElementById('breadcrumb-category')?.replaceChildren(breadcrumbText);
-    document.getElementById('page-title')?.replaceChildren(pageTitle);
-    document.getElementById('product-count')?.replaceChildren(`- ${count} items`);
+    const bEl = document.getElementById('breadcrumb-category');
+    const tEl = document.getElementById('page-title');
+    const cEl = document.getElementById('product-count');
+
+    if (bEl) bEl.textContent = breadcrumbText;
+    if (tEl) tEl.textContent = pageTitle;
+    if (cEl) cEl.textContent = `- ${count} items`;
 }
 
 // Build Sidebar Filters
-function buildSidebarFilters(products, activeCategories = []) {
-    const activeSet = new Set(
-        (Array.isArray(activeCategories) ? activeCategories : [activeCategories]).map(c => String(c).toLowerCase())
-    );
-
+function buildSidebarFilters(products, activeCategory = 'all', searchQuery = '') {
     const catContainer = document.querySelector('.filter-group-categories');
     if (catContainer) {
-        const categories = [...new Set(products.map(p => p.category))];
+        const categories = [...new Set(products.map(p => p.category).filter(Boolean))];
         catContainer.innerHTML = `<h4 class="filter-title">CATEGORIES</h4>` +
             categories.map(cat => {
                 const count = products.filter(p => p.category === cat).length;
-                const checked = activeSet.has(cat.toLowerCase()) ? 'checked' : '';
+                const checked = (!searchQuery && activeCategory.toLowerCase() === cat.toLowerCase()) ? 'checked' : '';
                 return `
                     <label class="checkbox-label">
                         <input type="checkbox" value="${cat}" ${checked} class="category-checkbox">
@@ -270,11 +315,10 @@ function buildSidebarFilters(products, activeCategories = []) {
 
     const brandContainer = document.querySelector('.filter-group-brands');
     if (brandContainer) {
-        const brands = [...new Set(products.map(p => p.brand).filter(Boolean))].slice(0, 8);
+        const brands = [...new Set(products.map(p => p.brand).filter(Boolean))].slice(0, 10);
         brandContainer.innerHTML = `
             <div class="filter-title-row">
                 <h4>BRAND</h4>
-                <i class="fa-solid fa-magnifying-glass search-icon"></i>
             </div>` +
             brands.map(b => `
                 <label class="checkbox-label">
@@ -285,52 +329,97 @@ function buildSidebarFilters(products, activeCategories = []) {
     }
 }
 
-// Event Listeners & Interactive Filters
-function initEvents(allProducts) {
-    const priceRange = document.getElementById('price-range');
-    const priceValue = document.getElementById('price-value');
+// Dual Slider Events & Filtering Logic
+function initEvents(allProducts, initialDisplayedProducts) {
+    const minRange = document.getElementById('price-min-range');
+    const maxRange = document.getElementById('price-max-range');
+    const minValueEl = document.getElementById('price-min-value');
+    const maxValueEl = document.getElementById('price-max-value');
     const sortSelect = document.getElementById('sort-select');
 
-    if (priceRange && priceValue) {
-        const maxINR = Math.ceil(Math.max(...allProducts.map(p => p.price * USD_TO_INR)) / 1000) * 1000;
-        Object.assign(priceRange, { min: 1, max: maxINR, step: 500, value: maxINR });
-        priceValue.textContent = `₹${maxINR.toLocaleString('en-IN')}`;
+    // Dynamically calculate dynamic max price in INR
+    if (allProducts.length > 0 && minRange && maxRange) {
+        const highestPrice = Math.max(...allProducts.map(p => p.price * USD_TO_INR));
+        const maxINR = isFinite(highestPrice) ? Math.ceil(highestPrice / 1000) * 1000 : 10000;
+
+        minRange.min = 0;
+        minRange.max = maxINR;
+        minRange.value = 0;
+
+        maxRange.min = 0;
+        maxRange.max = maxINR;
+        maxRange.value = maxINR;
+
+        if (minValueEl) minValueEl.textContent = `₹0`;
+        if (maxValueEl) maxValueEl.textContent = `₹${maxINR.toLocaleString('en-IN')}`;
     }
 
     function applyAllFilters() {
         const checkedCats = Array.from(document.querySelectorAll('.category-checkbox:checked'), cb => cb.value.toLowerCase());
         const checkedBrands = Array.from(document.querySelectorAll('.brand-checkbox:checked'), cb => cb.value.toLowerCase());
-        const maxPrice = priceRange ? Number(priceRange.value) : Infinity;
+
+        // Extract Min & Max Range Values
+        const minPrice = minRange ? Number(minRange.value) : 0;
+        const maxPrice = maxRange ? Number(maxRange.value) : Infinity;
 
         let filtered = allProducts.filter(p => {
-            const matchesCat = !checkedCats.length || checkedCats.includes(p.category.toLowerCase());
+            const priceINR = p.price * USD_TO_INR;
+
+            const matchesCat = !checkedCats.length || (p.category && checkedCats.includes(p.category.toLowerCase()));
             const matchesBrand = !checkedBrands.length || (p.brand && checkedBrands.includes(p.brand.toLowerCase()));
-            const matchesPrice = (p.price * USD_TO_INR) <= maxPrice;
+
+            // Check if product price falls within [minPrice, maxPrice]
+            const matchesPrice = priceINR >= minPrice && priceINR <= maxPrice;
+
             return matchesCat && matchesBrand && matchesPrice;
         });
 
         if (sortSelect?.value) {
             const sortMap = {
-                low: (a, b) => a.price - b.price,
-                high: (a, b) => b.price - a.price,
-                rating: (a, b) => b.rating - a.rating
+                low: (a, b) => (a.price * USD_TO_INR) - (b.price * USD_TO_INR),
+                high: (a, b) => (b.price * USD_TO_INR) - (a.price * USD_TO_INR),
+                rating: (a, b) => (b.rating || 0) - (a.rating || 0)
             };
             if (sortMap[sortSelect.value]) filtered.sort(sortMap[sortSelect.value]);
         }
 
-        document.getElementById('product-count')?.replaceChildren(`- ${filtered.length} items`);
+        const countEl = document.getElementById('product-count');
+        if (countEl) countEl.textContent = `- ${filtered.length} items`;
+
         renderProductGrid(filtered);
     }
 
-    // Unified Event Listeners
+    // Min Range Input Listener
+    minRange?.addEventListener('input', (e) => {
+        let minVal = Number(e.target.value);
+        let maxVal = Number(maxRange.value);
+
+        if (minVal > maxVal) {
+            minRange.value = maxVal;
+            minVal = maxVal;
+        }
+
+        if (minValueEl) minValueEl.textContent = `₹${minVal.toLocaleString('en-IN')}`;
+        applyAllFilters();
+    });
+
+    // Max Range Input Listener
+    maxRange?.addEventListener('input', (e) => {
+        let maxVal = Number(e.target.value);
+        let minVal = Number(minRange.value);
+
+        if (maxVal < minVal) {
+            maxRange.value = minVal;
+            maxVal = minVal;
+        }
+
+        if (maxValueEl) maxValueEl.textContent = `₹${maxVal.toLocaleString('en-IN')}`;
+        applyAllFilters();
+    });
+
     document.addEventListener('change', (e) => {
         if (e.target.matches('.category-checkbox, .brand-checkbox, #sort-select')) {
             applyAllFilters();
         }
-    });
-
-    priceRange?.addEventListener('input', (e) => {
-        priceValue.textContent = `₹${Number(e.target.value).toLocaleString('en-IN')}`;
-        applyAllFilters();
     });
 }

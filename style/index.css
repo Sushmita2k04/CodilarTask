@@ -161,6 +161,29 @@ main,
     font-weight: 600;
 }
 
+
+
+
+.fwd-logo {
+    font-weight: 900;
+    font-size: 12px;
+    color: #000;
+}
+
+.mnow-logo {
+    font-weight: 900;
+    font-size: 12px;
+    color: #ff3f6c;
+}
+
+.mnow-logo span {
+    color: #000;
+}
+
+.nav-icon {
+    font-size: 14px;
+}
+
 /* =========================================================
    MEDIA QUERIES
 ========================================================= */
@@ -196,6 +219,10 @@ main,
         --h3-size: 15px;
         --h4-size: 20px;
         --p-size: 14px;
+    }
+
+    .footer-bottom {
+        display: block;
     }
 }
 
@@ -241,7 +268,13 @@ main,
 }
 
 /* Mobile View */
-@media (max-width: 767px) {
+@media (max-width: 768px) {
+    .category-grid {
+
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    }
+
     .category-heading {
         font-size: 12px;
     }
@@ -323,6 +356,11 @@ main,
 
 /* Small Mobile Screens */
 @media (max-width: 480px) {
+    .category-grid {
+
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
     .app-buttons {
         gap: 8px;
     }

@@ -131,4 +131,25 @@
         <p>© 2026 www.myntra.com. All rights reserved.</p>
         <p>A Flipkart company</p>
     </div>
+
+    <!-- Bottom Navigation Bar
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/bc/Myntra_Logo.png" alt="Home"
+                class="nav-icon-img">
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="fwd-logo">FWD</span>
+            <span>Under ₹999</span>
+        </a>
+        <a href="#" class="nav-item">
+            <div class="mnow-logo">m<span>now</span></div>
+            <span>30min delivery</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fa-regular fa-user nav-icon"></i>
+            <span>Profile</span>
+        </a>
+    </nav> -->
 </footer>
